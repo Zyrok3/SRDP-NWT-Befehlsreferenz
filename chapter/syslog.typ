@@ -18,7 +18,8 @@
 
 #table(
   theader[Syslog Konfiguration],
-  [`logging on `], [],
+  [`service timestamps log datetime msec`], [],
+  [`logging on`], [],
   [`logging trap <LVL>`], [],
   [`logging host <IP>`], [],
   [`logging host <IP> transport udp port <PORT>`], [],
@@ -34,7 +35,7 @@
 #table(
   theader[Linux rsyslog Server (File: /etc/rsyslog.conf)],
   [```
-    Module (load="imudp")
-    Input (type="imudp" port="514")
+    module(load="imudp")
+    input(type="imudp" port="514")
     ```], [],
 )

@@ -1,24 +1,28 @@
 #import "@preview/cram-snap:0.2.2": theader
-#line(
-  length: 100%,
-  stroke: (paint: gray, thickness: 1pt, cap: "round", dash: "dashed"),
-)
 
 = Grundkonfiguration
 
 #table(
   theader[User erstellen],
-  [`username <NAME> privilege 15`], [],
-  [`username <NAME> algorithm-type scrypt secret <PW>`], [],
+  [`hostname <NAME>`], [],
+  [`no ip domain-lookup`], [],
+  [`username <NAME> privilege 15 algorithm-type scrypt secret <PW>`], [],
 )
 
 #table(
-  theader[SSH konfigurieren],
+  theader[SSH konfigurieren (hostname + domain vor dem Key!)],
   [`ip domain-name <NAME>`], [],
+  [`crypto key generate rsa modulus 2048`], [],
   [`ip ssh version 2`], [],
-  [`crypto key generate rsa modulus <NUMBER>`], [],
-  [], [],
   [`line vty 0 <NUMBER>`], [],
   [`  login local`], [],
   [`  transport input ssh`], [],
+)
+
+#table(
+  theader[AAA (danach gilt login local nicht mehr)],
+  [`aaa new-model`], [],
+  [`aaa authentication login <LISTE> local`], [],
+  [`line con 0`], [],
+  [`  login authentication <LISTE>`], [],
 )

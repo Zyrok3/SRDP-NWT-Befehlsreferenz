@@ -1,20 +1,26 @@
 #import "@preview/cram-snap:0.2.2": theader
-#line(
-  length: 100%,
-  stroke: (paint: gray, thickness: 1pt, cap: "round", dash: "dashed"),
-)
 
 = Border Gateway Protocol (BGP)
 
 #table(
   theader[AS konfigurieren],
   [`router bgp <AS>`], [],
+  [`  bgp router-id <ID>`], [],
   [`  bgp log-neighbor-changes`], [],
   [`  network <NETWORK> mask <SUBMASK>`], [],
+  [`! Netz muss exakt in der Routing-Tabelle stehen`], [],
   [`  neighbor <IP> remote-as <AS>`], [],
   [`  neighbor <IP> update-source <INT>`], [],
-  [`  neighbor <IP> route-reflector`], [],
+  [`  neighbor <IP> route-reflector-client`], [],
   [`  neighbor <IP> next-hop-self`], [],
   [`  neighbor <IP> default-originate`], [],
-  [`  neighbor <IP> ebgp-multihop <AS>`], [],
+  [`  neighbor <IP> ebgp-multihop <TTL>`], [],
+  [`  neighbor <IP> password <PW>`], [],
+)
+
+#table(
+  theader[Fallen (iBGP / Confed)],
+  [`! iBGP über Loopback: update-source + IGP nötig`], [],
+  [`! next-hop-self auf iBGP-/Confed-Peers, sonst NH unerreichbar`], [],
+  [`! Idle/Active = keine Session -> Route, AS, Quelle prüfen`], [],
 )

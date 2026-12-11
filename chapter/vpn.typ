@@ -1,8 +1,4 @@
 #import "@preview/cram-snap:0.2.2": theader
-#line(
-  length: 100%,
-  stroke: (paint: gray, thickness: 1pt, cap: "round", dash: "dashed"),
-)
 
 = Virtual Private Network (VPN)
 
@@ -11,7 +7,7 @@
 #table(
   theader[ISAKMP-Policy konfigurieren],
   [`crypto isakmp policy <NUMBER>`], [],
-  [`  authentication <AUTH>`], [],
+  [`  authentication pre-share`], [],
   [`  encryption <ENC>`], [],
   [`  group <NUMBER>`], [],
   [`  hash <HASH>`], [],
@@ -21,12 +17,14 @@
 #table(
   theader[Peer konfigurieren],
   [`crypto isakmp identity address`], [],
-  [`  crypto isakmp key <PW> address <IP>`], [],
+  [`crypto isakmp key <PW> address <IP>`], [],
+  [`! DMVPN: address 0.0.0.0 0.0.0.0`], [],
 )
 
 #table(
   theader[Transform-Set konfigurieren],
   [`crypto ipsec transform-set <NAME> <ENC> <HASH>`], [],
+  [`  mode tunnel|transport`], [],
 )
 
 #table(
@@ -35,13 +33,13 @@
   [`  set transform-set <NAME>`], [],
   [`  match address <ACL>`], [],
   [`  set peer <IP>`], [],
+  [`! ACL auf der Gegenseite spiegelbildlich`], [],
 )
 
 #table(
-  theader[Crypto-Map zuweisen (auf einem Interface)],
+  theader[Crypto-Map zuweisen (Outside-Interface)],
   [`crypto map <NAME>`], [],
 )
-#colbreak(weak: true)
 == Dynamic Multipoint VPN (DMVPN)
 
 #table(
@@ -49,7 +47,8 @@
   [`interface Tunnel0`], [],
   [`  ip address <IP> <SUBNET>`], [],
   [`  no ip redirects`], [],
-  [`  ip mtu 1440`], [],
+  [`  ip mtu 1400`], [],
+  [`  ip tcp adjust-mss 1360`], [],
   [`  ip nhrp authentication <SHARED-SECRET>`], [],
   [`  ip nhrp map multicast dynamic`], [],
   [`  ip nhrp network-id 1`], [],
@@ -62,15 +61,61 @@
   [`interface Tunnel0`], [],
   [`  ip address <IP> <SUBNET>`], [],
   [`  no ip redirects`], [],
-  [`  ip mtu 1440`], [],
+  [`  ip mtu 1400`], [],
+  [`  ip tcp adjust-mss 1360`], [],
   [`  ip nhrp authentication <SHARED-SECRET>`], [],
-  [`  ip nhrp map multicast dynamic`], [],
   [`  ip nhrp map <HUB-IP-TUN> <HUB-IP>`], [],
   [`  ip nhrp map multicast <HUB-IP>`], [],
   [`  ip nhrp nhs <HUB-IP-TUN>`], [],
   [`  ip nhrp network-id 1`], [],
   [`  tunnel source <INT>`], [],
   [`  tunnel mode gre multipoint`], [],
+  [`! Phase 1 statt mGRE: tunnel destination <HUB-IP>`], [],
+)
+
+#table(
+  theader[Phase 2 / Phase 3],
+  [`! P2 Hub:   ip ospf network broadcast + ip ospf priority 255`], [],
+  [`! P2 Spoke: ip ospf network broadcast + ip ospf priority 0`], [],
+  [`! P3 Hub:   ip nhrp redirect`], [],
+  [`! P3 Spoke: ip nhrp shortcut`], [],
+  [`! P3 alle:  ip ospf network point-to-multipoint`], [],
+  [`! Wechsel P1->P2: zuerst no tunnel destination`], [],
+  [`clear ip nhrp`], [],
+)
+
+#table(
+  theader[DMVPN mit IPsec (Hub + Spokes)],
+  [`crypto ipsec transform-set <TS> <ENC> <HASH>`], [],
+  [`  mode transport`], [],
+  [`crypto ipsec profile <PROFIL>`], [],
+  [`  set transform-set <TS>`], [],
+  [`interface Tunnel0`], [],
+  [`  tunnel protection ipsec profile <PROFIL>`], [],
+)
+
+== FlexVPN Site-to-Site (sVTI)
+
+#table(
+  theader[IKEv2 + Tunnel (Gegenseite spiegeln)],
+  [`crypto ikev2 keyring <KR>`], [],
+  [`  peer <NAME>`], [],
+  [`    address <PEER-IP>`], [],
+  [`    pre-shared-key <SHARED-SECRET>`], [],
+  [`crypto ikev2 profile <IKEV2-PROF>`], [],
+  [`  match identity remote address <PEER-IP> 255.255.255.255`], [],
+  [`  identity local address <EIGENE-IP>`], [],
+  [`  authentication remote pre-share`], [],
+  [`  authentication local pre-share`], [],
+  [`  keyring local <KR>`], [],
+  [`crypto ipsec profile <IPSEC-PROF>`], [],
+  [`  set ikev2-profile <IKEV2-PROF>`], [],
+  [`interface Tunnel <NR>`], [],
+  [`  ip address <IP> <MASK>`], [],
+  [`  tunnel source <INT>`], [],
+  [`  tunnel destination <PEER-IP>`], [],
+  [`  tunnel mode ipsec ipv4`], [],
+  [`  tunnel protection ipsec profile <IPSEC-PROF>`], [],
 )
 
 == FlexVPN (Hub & Spoke)
@@ -137,7 +182,6 @@
   [`  tunnel source <INT>`], [],
   [`  tunnel protection ipsec profile IPSEC_PROFILE`], [],
 )
-#colbreak(weak: true)
 === Spokes
 
 #table(
@@ -184,7 +228,7 @@
   [`crypto ipsec profile IPSEC_PROFILE`], [],
   [`  set ikev2-profile IKEV2_PROFILE`], [],
 )
-#colbreak(weak: true)
+
 #table(
   theader[Tunnel-Interface anlegen und IPsec-Profile anwenden],
   [`interface Tunnel 0`], [],
@@ -192,43 +236,4 @@
   [`  tunnel source <INT>`], [],
   [`  tunnel destination <IP>`], [],
   [`  tunnel protection ipsec profile IPSEC_PROFILE`], []
-)
-
-== Front-Door-VRFs
-
-VRFs bei doppelten Default-Routen. Wenn gesamter Traffic über Hauptstandort laufen soll.
-
-#table(
-  theader[Anlegen eines VRFs],
-  [`vrf definition FVRF`], [],
-  [`  address-family ipv4 unicast`], [],
-)
-
-#table(
-  theader[VRF auf Interface Richtung ISP anwenden],
-  [`interface <INT>`], [],
-  [`  vrf forwarding FVRF`], [],
-)
-
-#table(
-  theader[Default-Route in VRF Richtung ISP anlegen],
-  [`ip route vrf FVRF 0.0.0.0 0.0.0.0 1.1.1.254`], [],
-)
-
-#table(
-  theader[VRF auf IKEv2 Profile anwenden],
-  [`crypto ikev2 profile IKEV2_PROFILE`], [],
-  [`  match fvrf FVRF`], [],
-)
-
-#table(
-  theader[VRF für Tunnelaufbau verwenden (Hub)],
-  [`interface Virtual-Template 1 type tunnel`], [],
-  [`  tunnel vrf FVRF`], [],
-)
-
-#table(
-  theader[VRF für Tunnelaufbau verwenden (Spoke)],
-  [`interface Tunnel 0`], [],
-  [`  tunnel vrf FVRF`], [],
 )

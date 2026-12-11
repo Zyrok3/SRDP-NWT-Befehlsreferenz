@@ -1,20 +1,34 @@
 #import "@preview/cram-snap:0.2.2": theader
-#line(
-  length: 100%,
-  stroke: (paint: gray, thickness: 1pt, cap: "round", dash: "dashed"),
-)
 
 = VLAN Trunking Protocol (VTP)
 
 #table(
-  theader[VTP konfigurieren],
-  [`vtp mode <MODE>`], [],
+  theader[VTP konfigurieren (Reihenfolge!)],
   [`vtp domain <NAME>`], [],
-  [`vtp password <PW>`], [],
   [`vtp version 3`], [],
+  [`vtp mode server|client|transparent`], [],
+  [`vtp password <PW>`], [],
 )
 
 #table(
   theader[Gerät als VTP-Primary hochstufen (im EXEC-mode)],
-  [`vtp primary`], [],
+  [`vtp primary vlan`], [],
+)
+
+#table(
+  theader[VLAN / Trunk / Access],
+  [`vlan <ID>`], [],
+  [`  name <NAME>`], [],
+  [`switchport trunk encapsulation dot1q`], [],
+  [`switchport mode trunk`], [],
+  [`switchport trunk allowed vlan <LISTE>`], [],
+  [`switchport mode access`], [],
+  [`switchport access vlan <ID>`], [],
+)
+
+#table(
+  theader[Router-on-a-Stick],
+  [`interface <INT>.<ID>`], [],
+  [`  encapsulation dot1q <ID> [native]`], [],
+  [`  ip address <IP> <MASK>`], [],
 )

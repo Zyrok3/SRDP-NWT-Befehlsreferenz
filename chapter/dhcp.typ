@@ -1,8 +1,4 @@
 #import "@preview/cram-snap:0.2.2": theader
-#line(
-  length: 100%,
-  stroke: (paint: gray, thickness: 1pt, cap: "round", dash: "dashed"),
-)
 
 = Dynamic Host Configuration Protocol (DHCP)
 
@@ -17,10 +13,10 @@
 
 #table(
   theader[Adressen exkludieren],
-  [`ip dhcp excluded-address <IP>`], [],
+  [`ip dhcp excluded-address <VON-IP> [<BIS-IP>]`], [],
 )
 
 #table(
-  theader[DHCP-Relay-Agent konfigurieren],
+  theader[DHCP-Relay-Agent (am Interface der Clients)],
   [`ip helper-address <IP>`], [],
 )

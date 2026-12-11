@@ -1,8 +1,4 @@
 #import "@preview/cram-snap:0.2.2": theader
-#line(
-  length: 100%,
-  stroke: (paint: gray, thickness: 1pt, cap: "round", dash: "dashed"),
-)
 
 = Hot Standby Router Protocol (HSRP)
 
@@ -12,6 +8,7 @@
   [`standby <NUMBER> ip <IP>`], [],
   [`standby <NUMBER> priority <NUMBER>`], [],
   [`standby <NUMBER> preempt`], [],
+  [`standby <NUMBER> authentication md5 key-string <PW>`], [],
   [`standby <NUMBER> track <TRACK-NUMBER> decrement <NUMBER>`], [],
 )
 
@@ -19,5 +16,8 @@
   theader[Tracking konfigurieren],
   [`ip sla <NUMBER>`], [],
   [`  icmp-echo <IP> source-interface <INT>`], [],
+  [`  frequency 5`], [],
+  [`ip sla schedule <NUMBER> life forever start-time now`], [],
   [`track <TRACK-NUMBER> ip sla <NUMBER> reachability`], [],
+  [`track <TRACK-NUMBER> interface <INT> line-protocol`], [],
 )

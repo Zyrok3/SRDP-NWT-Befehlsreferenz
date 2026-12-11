@@ -1,8 +1,4 @@
 #import "@preview/cram-snap:0.2.2": theader
-#line(
-  length: 100%,
-  stroke: (paint: gray, thickness: 1pt, cap: "round", dash: "dashed"),
-)
 
 = Routing Information Protocol (RIP)
 
@@ -13,10 +9,13 @@
   [`  no auto-summary`], [],
   [`  network <NETWORK>`], [],
   [`  passive-interface <INT>`], [],
+  [`  default-information originate`], [],
+  [`  redistribute <PROTOKOLL> metric <HOPS>`], [],
 )
 
 #table(
-  theader[Authentication],
+  theader[Authentication (am Interface)],
   [`interface <INT>`], [],
-  [`ip rip authentication key-chain <KEY-CHAIN>`], [],
+  [`  ip rip authentication mode md5`], [],
+  [`  ip rip authentication key-chain <KEY-CHAIN>`], [],
 )
