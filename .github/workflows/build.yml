@@ -5,6 +5,12 @@ name: PDF bauen und veröffentlichen
 on:
   push:
     branches: [main]
+    # Nur Inhaltsänderungen erzeugen eine neue Version
+    paths-ignore:
+      - 'README.md'
+      - '.gitignore'
+      - 'justfile'
+      - '.github/**'
   workflow_dispatch:
 
 permissions:
