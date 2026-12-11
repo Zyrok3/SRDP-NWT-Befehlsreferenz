@@ -5,19 +5,27 @@
 #table(
   theader[OSPF konfigurieren],
   [`router ospf <ID>`], [],
-  [`router-id <ID>`], [],
-  [`network <NETWORK> <WILDCARD> area <AREA-ID>`], [],
-  [`passive-interface <INT>`], [],
+  [`  router-id <ID>`], [],
+  [`  network <NETWORK> <WILDCARD> area <AREA-ID>`], [],
+  [`  passive-interface <INT>`], [],
+  [`  default-information originate`], [],
+  [`  redistribute connected|static|bgp <AS> subnets`], [],
+  [`! oder direkt am Interface:`], [],
+  [`interface <INT>`], [],
+  [`  ip ospf <ID> area <AREA-ID>`], [],
 )
 
 #table(
-  theader[Priority konfigurieren],
-  [`priority <NUMBER>`], [],
-  [`ip ospf priority <NUMBER>`], [],
+  theader[Priority / Netzwerktyp (am Interface)],
+  [`ip ospf priority <0-255>`], [],
+  [`! 0 = nie DR (DMVPN-Spokes Phase 2)`], [],
+  [`ip ospf network broadcast|point-to-point|point-to-multipoint`], [],
 )
 
 #table(
-  theader[Authentication],
-  [`int <INT>`], [],
+  theader[Authentication (am Interface)],
+  [`ip ospf authentication message-digest`], [],
+  [`ip ospf message-digest-key <ID> md5 <PW>`], [],
+  [`! oder SHA per Key-Chain:`], [],
   [`ip ospf authentication key-chain <KEY-CHAIN>`], [],
 )
