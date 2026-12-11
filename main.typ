@@ -37,7 +37,8 @@
 #include "chapter/nat.typ"
 #include "chapter/hsrp.typ"
 
-// ---------- IGP ----------
+// ---------- Routing ----------
+#include "chapter/static.typ"
 #include "chapter/rip.typ"
 #include "chapter/ospf.typ"
 #include "chapter/eigrp.typ"
