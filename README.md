@@ -12,7 +12,7 @@ Die aktuelle Versionsnummer steht oben im Abzeichen, im Dateinamen und im PDF se
 
 ## Versionen
 
-Bei jeder Änderung auf `main` baut GitHub das PDF automatisch neu und zählt die Version um eins hoch (v2.0, v2.1, v2.2, …). Niemand muss dafür etwas extra tun. Alle bisherigen Versionen findet man unter [Releases](https://github.com/Zyrok3/SRDP-NWT-Befehlsreferenz/releases). Den Ablauf steuert `.github/workflows/build.yml`.
+Bei jeder Änderung am Inhalt (`main.typ`, `chapter/`) auf `main` baut GitHub das PDF automatisch neu und zählt die Version um eins hoch (v2.0, v2.1, v2.2, …). Änderungen nur an der README oder am Workflow erzeugen keine neue Version. Niemand muss dafür etwas extra tun. Alle bisherigen Versionen findet man unter [Releases](https://github.com/Zyrok3/SRDP-NWT-Befehlsreferenz/releases). Den Ablauf steuert `.github/workflows/build.yml`.
 
 Version 1 war die Befehlsreferenz der 5CN (siehe unten).
 
@@ -38,46 +38,9 @@ typst compile main.typ SRDP_Befehlsreferenz.pdf
 
 Mit `typst watch` statt `typst compile` wird das PDF bei jedem Speichern neu gebaut. Mit [just](https://github.com/casey/just) gehen auch `just build` und `just watch`. Lokal gebaute PDFs zeigen „Version lokal“ und werden nicht ins Repo hochgeladen (siehe `.gitignore`).
 
-## Änderungen gegenüber der 5CN-Fassung
+## Weggelassene Kapitel
 
-Die aktuelle Fassung ist auf die PLF zugeschnitten. Kapitel, die dafür nicht gebraucht werden, sind entfernt, können aber für die SRDP jederzeit aus dem Git-Verlauf (Version v2.0) zurückgeholt werden: Linux/Netplan, NETCONF/RESTCONF, XML-Parser, SNMP, VRF und MPLS Overlay VPN.
-
-**Neu:**
-
-- EIGRP (inkl. Authentifizierung und `no ip split-horizon` / `no ip next-hop-self` über DMVPN)
-- BGP: Best-Path-Reihenfolge mit Richtung (IN/OUT), IPv6, Confederations, Multipath, Dampening, Communities, Soft-Reconfiguration
-- DMVPN Phase 1/2/3, IPsec-Profil, OSPF-Netzwerktypen
-- FlexVPN Site-to-Site (sVTI) und Hub & Spoke
-- Zone-Based-Firewall-Regeln (self-Zone, pass in beide Richtungen, intra-zone)
-- MPLS/LDP-Grundkonfiguration
-- AAA, VLAN/Trunk, Router-on-a-Stick, errdisable recovery, NAT-Ausnahme für VPN
-- Show- und Debug-Befehle für BGP, DMVPN, IKEv2, ZBF, EIGRP, RIP und MPLS
-- Protokoll-Tabelle um EIGRP, HSRPv2, NAT-T, LDP und traceroute ergänzt
-- Aus der PLF-Angabe (Mai 2026) und dem Bewertungsskript: statische Routen inkl. Floating Static Route, `logging synchronous` und `exec-timeout 0 0`, HSRP-Name und -Timer, GRE-Tunnel, IPsec-Werte und SA-Idle-Timeout, DHCP mit manueller Lease, ungenutzte Ports abschalten, `service password-encryption`, `logging origin-id`, Root Guard
-- CCNA: Layer-3-Switch (SVI), native VLAN und DTP (`nonegotiate`), MST, DHCP Snooping, `passive-interface default`, OSPF-Area-Authentifizierung, dynamisches NAT mit Pool
-- Layout: Tabellen brechen nicht mehr über Spalten um, keine Trennlinien mehr
-
-**Korrigiert:**
-
-| Vorher | Richtig |
-|---|---|
-| `neighbor <IP> route-reflector` | `neighbor <IP> route-reflector-client` |
-| `ebgp-multihop <AS>` | `ebgp-multihop <TTL>` (Hop-Anzahl) |
-| OSPF `priority <NUMBER>` unter `router ospf` | nur `ip ospf priority` am Interface |
-| `spanning-tree bpduguard` | `spanning-tree bpduguard enable` |
-| `vtp primary` | `vtp primary vlan` |
-| `ip access-list <NUMBER>` | `ip access-list standard` bzw. `extended` |
-| Standard-ACL mit `<PROTOCOL>` | Standard-ACL kennt kein Protokoll |
-| `ip dhcp excluded-address <IP>` | `<VON-IP> [<BIS-IP>]` |
-| IP SLA ohne `ip sla schedule` | ohne schedule läuft die SLA nie, der Track bleibt down |
-| `crypto isakmp key` eingerückt | globaler Befehl, kein Sub-Mode |
-| DMVPN-Spoke `ip nhrp map multicast dynamic` | gehört nur auf den Hub |
-| `neighbor <PEER-GROUP> version 4` | entfernt (veraltet, Default) |
-| `show ip dhcp bindings` | `show ip dhcp binding` |
-| RIP-Auth nur mit key-chain | zusätzlich `ip rip authentication mode md5`, sonst Klartext |
-| BGP-IPv4-AF `network <NETWORK>` | `network <NETWORK> mask <SUBMASK>` |
-| BGP-IPv6 `remote-as` in der Address-Family | `remote-as` im Router-Modus, in der AF nur `activate` |
-| rsyslog `Module`/`Input` | `module`/`input` (klein) |
+Die aktuelle Fassung ist auf die PLF zugeschnitten. Kapitel, die erst für die SRDP gebraucht werden (Linux/Netplan, NETCONF/RESTCONF, XML-Parser, SNMP, VRF, MPLS Overlay VPN), sind in [Version v2.0](https://github.com/Zyrok3/SRDP-NWT-Befehlsreferenz/tree/v2.0/chapter) noch enthalten und können von dort zurückgeholt werden.
 
 ## Entstehung
 
