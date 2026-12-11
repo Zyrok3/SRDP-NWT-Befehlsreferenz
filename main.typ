@@ -1,8 +1,13 @@
 #import "@preview/cram-snap:0.2.2": *
 
 #set page(paper: "a4", flipped: true, margin: 0.5cm)
-#set text(font: ("Arial", "Liberation Sans"), size: 7.85pt)
+#set text(font: ("Arial", "Liberation Sans"), size: 7.85pt, lang: "de")
 #show table.cell.where(y: 0): set text(weight: "bold", size: 0.7em)
+
+// Tabellen nie über Spalten oder Seiten umbrechen
+#show table: it => block(breakable: false, it)
+// Abstand vor neuen Kapiteln statt Trennlinien (Überschriften bleiben am Inhalt kleben)
+#show heading.where(level: 1): set block(above: 1.6em, below: 0.8em)
 
 // Version und Stand setzt GitHub beim automatischen Build (siehe .github/workflows/build.yml).
 // Lokal gebaut steht dort "lokal" und das heutige Datum.
@@ -11,94 +16,55 @@
 
 #set document(
   title: [Befehlsreferenz],
-  description: [für die schriftliche Reife- und Diplomprüfung (SRDP) in Netzwerktechnik (NWT)],
-  author: "5CN",
+  description: [für die PLF und SRDP in Netzwerktechnik (NWT)],
+  author: "5CN / 5AX",
 )
 
 #show: cram-snap.with(
   title: [*Befehlsreferenz*],
-  subtitle: [für die schriftliche Reife- und Diplomprüfung (SRDP) in Netzwerktechnik (NWT) · Version #version · Stand #stand],
+  subtitle: [für die PLF und SRDP in Netzwerktechnik (NWT) · Version #version · Stand #stand],
   column-number: 4,
 )
 #set table(columns: (2fr, 0fr))
-// dieser dreck macht alles kaputt
-//#set table(row-gutter: -0.5em)
 
+// ---------- CCNA-Basis ----------
 #include "chapter/grund-conf.typ"
-
 #include "chapter/stp.typ"
-
 #include "chapter/vtp.typ"
-
 #include "chapter/etherchannel.typ"
-
 #include "chapter/portsecurity.typ"
-
 #include "chapter/dhcp.typ"
-
 #include "chapter/nat.typ"
-
 #include "chapter/hsrp.typ"
 
+// ---------- IGP ----------
 #include "chapter/rip.typ"
-#colbreak(weak: true)
 #include "chapter/ospf.typ"
-
+#include "chapter/eigrp.typ"
 #include "chapter/auth.typ"
 
+// ---------- BGP ----------
 #include "chapter/bgp.typ"
-#colbreak(weak: true)
 #include "chapter/advbgp.typ"
-#colbreak(weak: true)
+
+// ---------- Security / VPN ----------
 #include "chapter/acl.typ"
-
 #include "chapter/vpn.typ"
-
 #include "chapter/zbf.typ"
 
-#include "chapter/vrf.typ"
-
-#include "chapter/linux.typ"
-
-#include "chapter/net-restconf.typ"
-#colbreak(weak: true)
-
-#include "chapter/xml.typ"
-#colbreak(weak: true)
-
-#include "chapter/snmp.typ"
-#colbreak(weak: false)
-
+// ---------- MPLS / Logging ----------
+#include "chapter/mpls.typ"
 #include "chapter/syslog.typ"
-
 #include "chapter/show.typ"
-#colbreak(weak: false)
+#include "chapter/protokolle.typ"
 
-#place(
-  top,
-  float: true,
-  figure(image("/chapter/nwt-happy.png")),
-)
+#colbreak()
+#image("chapter/nwt-happy.png", width: 100%)
+#align(center, text("Wir wünschen viel Erfolg bei der PLF und SRDP :)", size: 9.5pt))
 
-#place(
-  top,
-  float: true,
-  text("Wir wünschen viel Erfolg bei der SRDP :)", size: 9.5pt),
-)
-
-#place(
-  bottom,
-  float: true,
-  table(
-    theader[Erstellt von],
-    [Albin Gashi], [],
-    [Bernd Reither], [],
-    [Viktor Kreuzer], [],
-    [Mehmet Balikci], [],
-    [Julian Burger], [],
-    [Gabriel Vogler], [],
-    [David Koch], [],
-    [Filip Ilic], [],
-    [Magdalena Feldhofer], []
-  ),
+#v(8pt)
+#table(
+  theader[Erstellt von],
+  [5CN 2024/25: Albin Gashi, Bernd Reither, Viktor Kreuzer, Mehmet Balikci, Julian Burger, Gabriel Vogler, David Koch, Filip Ilic, Magdalena Feldhofer], [],
+  [Überarbeitet für die PLF: 5AX 2026/27], [],
 )
