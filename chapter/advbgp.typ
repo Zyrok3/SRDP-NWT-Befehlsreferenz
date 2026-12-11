@@ -6,21 +6,19 @@
   theader[BGP Peer Groups],
   [`router bgp <AS>`], [],
   [`  neighbor <PEER-GROUP> peer-group`], [],
-  [`  neighbor <PEER-GROUP> description <DESCRIPTION>`], [],
-  [`  neighbor <IP> peer-group <PEER-GROUP>`], [],
   [`  neighbor <PEER-GROUP> remote-as <AS>`], [],
-  [`  neighbor <PEER-GROUP> update-source <INT>.`], [],
-  [`  neighbor <PEER-GROUP> version 4`], [],
+  [`  neighbor <PEER-GROUP> update-source <INT>`], [],
   [`  neighbor <PEER-GROUP> next-hop-self`], [],
-  [`  neighbor <PEER-GROUP> route-map <MAP-NAME> in/out`], [],
+  [`  neighbor <PEER-GROUP> route-map <MAP-NAME> in|out`], [],
+  [`  neighbor <IP> peer-group <PEER-GROUP>`], [],
 )
 
 #table(
-  theader[BGP-IPv4],
+  theader[BGP-IPv4 (Address-Family)],
   [`router bgp <AS>`], [],
+  [`  neighbor <IP> remote-as <AS>`], [],
   [`  address-family ipv4`], [],
-  [`    network <NETWORK>`], [],
-  [`    neighbor <IP> remote-as <AS> ...`], [],
+  [`    network <NETWORK> mask <SUBMASK>`], [],
   [`    neighbor <IP> activate`], [],
 )
 
@@ -28,117 +26,109 @@
   theader[BGP-IPv6],
   [`ipv6 unicast-routing`], [],
   [`router bgp <AS>`], [],
+  [`  bgp router-id <IPv4-ID>`], [],
+  [`  neighbor <IPv6> remote-as <AS>`], [],
   [`  address-family ipv6`], [],
-  [`    network <NETWORK>`], [],
-  [`    neighbor <IP> remote-as <AS> ...`], [],
-  [`    neighbor <IP> activate`], [],
-)
-
-#line(
-  length: 100%,
-  stroke: (paint: gray, thickness: 1pt, cap: "round", dash: "dashed"),
-)
-
-== BGP Communities
-
-#table(
-  theader[Customer Config],
-  [`ip prefix-list <NAME> seq <NUMBER> permit <NETWORK>`], [],
-  [`route-map <NAME> permit <NUMBER>`], [],
-  [`  match ip address prefix-list <NAME>`], [],
-  [`  match community <COMMUNITY LIST NUMBER>`], [],
-  [`  set community <NUMBER>`], [],
-  [`route-map <NAME> permit <NUMBER>`], [],
-  [`! Explizites Permit-Statement angeben, sonst implizites Deny`], [],
-  [], [],
-  [`router bgp <AS>`], [],
-  [`  neighbor <IP> route-map <NAME> out`], [],
-  [`  neighbor <IP> send-community`], [],
+  [`    network <PREFIX>/<LEN>`], [],
+  [`    neighbor <IPv6> activate`], [],
+  [`! ohne IPv4: router-id von Hand setzen`], [],
 )
 
 #table(
-  theader[ISP Config],
-  [`router bgp <AS>`], [],
-  [`  neighbor <IP> send-community`], [],
-  [`  neighbor <IP> route-map <NAME> out`], [],
-  [`  neighbor <IP> route-map <NAME> in`], [],
-  [], [],
-  [`ip community-list <NUMBER> permit <NUMBER:NUMBER>`], [],
-  [], [],
-  [`route-map <NAME> permit <NUMBER>`], [],
-  [`  match community <NUMBER>`], [],
-  [`  set <ATTRIBUTE MANIPULATION>`], [],
-  [`route-map <NAME> permit <NUMBER>`], [],
-  [`! Explizites Permit-Statement angeben, sonst implizites Deny`], [],
+  theader[BGP Confederations],
+  [`router bgp <SUB-AS>`], [],
+  [`  bgp confederation identifier <CONFED-AS>`], [],
+  [`  bgp confederation peers <ANDERE-SUB-AS>`], [],
+  [`  neighbor <IP> remote-as <ANDERES-SUB-AS>`], [],
+  [`  neighbor <IP> remote-as <EIGENES-SUB-AS>`], [],
+  [`! Externe Peers: remote-as <CONFED-AS>`], [],
 )
 
-#line(
-  length: 100%,
-  stroke: (paint: gray, thickness: 1pt, cap: "round", dash: "dashed"),
-)
 
 == BGP Manipulation
 
 #table(
-  theader[Route-Map],
+  columns: 3,
+  align: left,
+  [*Nr*], [*Attribut*], [*Gewinnt / Richtung*],
+  [1], [Weight], [höher, nur lokal / IN],
+  [2], [Local-Pref], [höher, ganzes AS / IN],
+  [3], [lokal erzeugt], [network/aggregate],
+  [4], [AS-Path], [kürzer / OUT (prepend)],
+  [5], [Origin], [i < e < ?],
+  [6], [MED], [niedriger / OUT],
+  [7], [eBGP vor iBGP], [-],
+  [8], [IGP-Metrik zum NH], [niedriger],
+  [9], [Router-ID], [niedriger],
+)
+
+#table(
+  theader[Merksatz],
+  [`! Mein Traffic raus:  Weight/Local-Pref -> route-map IN`], [],
+  [`! Traffic zu mir rein: Prepend/MED      -> route-map OUT`], [],
+)
+
+#table(
+  theader[Route-Map anwenden + neu einlesen],
   [`router bgp <AS>`], [],
-  [`  neighbor <IP> route-map <MAP-NAME> in`], [],
-  [`  neighbor <IP> route-map <MAP-NAME> out`], [],
+  [`  neighbor <IP> route-map <MAP-NAME> in|out`], [],
+  [`clear ip bgp * soft`], [],
 )
 
 #table(
   theader[Setting Local Preference],
   [`route-map <MAP-NAME> permit <NUMBER>`], [],
   [`  set local-preference <VALUE>`], [],
+  [`! global: bgp default local-preference <VALUE>`], [],
 )
 
 #table(
   theader[AS-Path Prepending],
   [`route-map <MAP-NAME> permit <NUMBER>`], [],
-  [`  set as-path prepend <AS> <AS> <AS>`], [],
+  [`  set as-path prepend <EIGENES-AS> <EIGENES-AS>`], [],
 )
 
 #table(
   theader[MED (Multi-Exit Discriminator)],
   [`route-map <MAP-NAME> permit <NUMBER>`], [],
   [`  set metric <VALUE>`], [],
+  [`bgp always-compare-med`], [],
 )
-#colbreak(weak: true)
 #table(
   theader[Weight Attribute],
   [`route-map <MAP-NAME> permit <NUMBER>`], [],
   [`  set weight <VALUE>`], [],
+  [`! oder: neighbor <IP> weight <VALUE>`], [],
 )
 
 #table(
   theader[BGP-Filter],
   [`router bgp <AS>`], [],
-  [`  neighbor <IP> prefix-list <NAME> in`], [],
-  [`  neighbor <IP> prefix-list <NAME> out`], [],
-  [`  neighbor <IP> route-map <MAP-NAME> in`], [],
-  [`  neighbor <IP> route-map <MAP-NAME> out`], [],
-  [`  neighbor <IP> filter-list <AS-PATH-LIST> in`], [],
-  [`  neighbor <IP> filter-list <AS-PATH-LIST> out`], [],
+  [`  neighbor <IP> prefix-list <NAME> in|out`], [],
+  [`  neighbor <IP> route-map <MAP-NAME> in|out`], [],
+  [`  neighbor <IP> filter-list <AS-PATH-LIST> in|out`], [],
 )
 
 #table(
   theader[Prefix-List Example],
-  [`ip prefix-list <NAME> seq <NUMBER> permit <NETWORK> <ge/le> <MASKLEN> <ge/le> <MASKLEN>`], [],
-  [`ip prefix-list <NAME> seq <NUMBER> deny <NETWORK>`], [],
+  [`ip prefix-list <NAME> seq <NUMBER> permit <NETWORK>/<LEN> [ge <N>] [le <N>]`], [],
+  [`ip prefix-list <NAME> seq <NUMBER> deny <NETWORK>/<LEN>`], [],
   [`ip prefix-list preflist permit 192.168.0.0/16 ge 24 le 28`], [],
 )
 
 #table(
   theader[AS Path Filter],
-  [`ip as-path access-list <NUMBER> permit/deny <REGEX>`], [],
+  [`ip as-path access-list <NUMBER> permit|deny <REGEX>`], [],
   [`ip as-path access-list <NUMBER> permit ^<AS>$`], [],
-  [`ip as-path access-list <NUMBER> deny .*`], [],
+  [`! ^$ = eigene Routen | _<AS>_ = AS im Pfad`], [],
+  [`route-map <NAME> permit <NR>`], [],
+  [`  match as-path <NUMBER>`], [],
 )
 
 #table(
   theader[Route Map Example],
-  [`route-map <NAME> permit/deny <NUMBER>`], [],
-  [`  match <CONDITION>`], [],
+  [`route-map <NAME> permit|deny <NUMBER>`], [],
+  [`  match ip address prefix-list <NAME>`], [],
   [`  set <ATTRIBUTE MANIPULATION>`], [],
   [`route-map <NAME> permit <NUMBER>`], [],
   [`! Explizites Permit-Statement angeben, sonst implizites Deny`], [],
@@ -152,44 +142,45 @@
 )
 
 #table(
-  theader[BGP Confederations],
+  theader[BGP Communities],
+  [`ip bgp-community new-format`], [],
+  [`route-map <NAME> permit <NUMBER>`], [],
+  [`  set community <AS:NN> [additive]`], [],
+  [`ip community-list <NUMBER> permit <AS:NN>`], [],
+  [`route-map <NAME> permit <NUMBER>`], [],
+  [`  match community <NUMBER>`], [],
   [`router bgp <AS>`], [],
-  [`  bgp confederation identifier <CONFED-AS>`], [],
-  [`  bgp confederation peers <PEER-AS>`], [],
-  [`  neighbor <IP> remote-as <PEER-AS>`], [],
-  [`  neighbor <IP> remote-as <LOCAL-AS>`], [],
-)
-
-#table(
-  theader[BGP Multipath],
-  [`router bgp <AS>`], [],
-  [`  maximum-paths <NUMBER> # ebgp`], [],
-  [`  bgp bestpath as-path multipath-relax # ebgp`], [],
-  [`  maximum-paths ibgp <NUMBER> # ibgp`], [],
+  [`  neighbor <IP> send-community`], [],
 )
 
 #table(
   theader[Soft Reconfiguration],
   [`router bgp <AS>`], [],
   [`  neighbor <IP> soft-reconfiguration inbound`], [],
-  [`  clear ip bgp <IP> soft in`], [],
-  [`  clear ip bgp <IP> soft out`], [],
+  [`clear ip bgp <IP> soft in|out`], [],
 )
 
 #table(
-  theader[Route Reflectors],
+  theader[BGP Multipath],
   [`router bgp <AS>`], [],
-  [`  neighbor <IP> route-reflector-client`], [],
+  [`  maximum-paths <NUMBER>`], [],
+  [`! eBGP, gleiche Attribute bis inkl. AS-Path-Länge`], [],
+  [`  bgp bestpath as-path multipath-relax`], [],
+  [`! eBGP über verschiedene Nachbar-ASe`], [],
+  [`  maximum-paths ibgp <NUMBER>`], [],
 )
 
 #table(
   theader[Dampening],
   [`router bgp <AS>`], [],
   [`  bgp dampening <HALF-LIFE> <REUSE> <SUPPRESS> <MAX-SUPPRESS>`], [],
+  [`! Default: 15 750 2000 60`], [],
+  [`show ip bgp dampening dampened-paths`], [],
 )
 
 #table(
-  theader[Auto Summary],
+  theader[Auto Summary (Default aus)],
   [`router bgp <AS>`], [],
   [`  auto-summary`], [],
+  [`! fasst nur redistributete Netze klassenweise zusammen`], [],
 )
