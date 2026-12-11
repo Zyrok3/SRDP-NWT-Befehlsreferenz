@@ -10,6 +10,7 @@
   [`show interfaces trunk`], [],
   [`show cdp neighbor`], [],
   [`show ip route [<NETZ>]`], [],
+  [`show ip route static`], [],
   [`show ip protocols`], [],
   [`ping <IP> source <INT>`], [],
   [`traceroute <IP> source <INT>`], [],
@@ -18,6 +19,8 @@
 #table(
   theader[STP / Etherchannel / Port-Security],
   [`show spanning-tree vlan <VLAN ID>`], [],
+  [`show spanning-tree mst`], [],
+  [`show vtp status`], [],
   [`show etherchannel summary`], [],
   [`show port-security interface <INT>`], [],
 )
@@ -25,6 +28,7 @@
 #table(
   theader[DHCP / NAT / HSRP / ACL],
   [`show ip dhcp binding`], [],
+  [`show ip dhcp snooping binding`], [],
   [`show ip nat translations`], [],
   [`show standby brief`], [],
   [`show track`], [],

@@ -8,6 +8,8 @@
   [`standby <NUMBER> ip <IP>`], [],
   [`standby <NUMBER> priority <NUMBER>`], [],
   [`standby <NUMBER> preempt`], [],
+  [`standby <NUMBER> name <NAME>`], [],
+  [`standby <NUMBER> timers <HELLO> <HOLD>`], [],
   [`standby <NUMBER> authentication md5 key-string <PW>`], [],
   [`standby <NUMBER> track <TRACK-NUMBER> decrement <NUMBER>`], [],
 )

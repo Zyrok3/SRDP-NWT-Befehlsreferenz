@@ -8,10 +8,10 @@
   theader[ISAKMP-Policy konfigurieren],
   [`crypto isakmp policy <NUMBER>`], [],
   [`  authentication pre-share`], [],
-  [`  encryption <ENC>`], [],
-  [`  group <NUMBER>`], [],
-  [`  hash <HASH>`], [],
-  [`  lifetime <NUMBER>`], [],
+  [`  encryption aes`], [],
+  [`  hash sha256`], [],
+  [`  group 16`], [],
+  [`  lifetime <SEK>`], [],
 )
 
 #table(
@@ -23,7 +23,7 @@
 
 #table(
   theader[Transform-Set konfigurieren],
-  [`crypto ipsec transform-set <NAME> <ENC> <HASH>`], [],
+  [`crypto ipsec transform-set <NAME> esp-aes esp-sha256-hmac`], [],
   [`  mode tunnel|transport`], [],
 )
 
@@ -38,7 +38,26 @@
 
 #table(
   theader[Crypto-Map zuweisen (Outside-Interface)],
-  [`crypto map <NAME>`], [],
+  [`interface <INT>`], [],
+  [`  crypto map <NAME>`], [],
+)
+
+#table(
+  theader[SA-Idle-Timeout (global)],
+  [`crypto ipsec security-association idle-time <SEK>`], [],
+  [`! 4 Stunden = 14400`], [],
+)
+
+== GRE-Tunnel (Point-to-Point)
+
+#table(
+  theader[Tunnel konfigurieren (beide Seiten spiegeln)],
+  [`interface Tunnel<NR>`], [],
+  [`  ip address <IP> <MASK>`], [],
+  [`  tunnel source <INT>|<IP>`], [],
+  [`  tunnel destination <PEER-IP>`], [],
+  [`! Default-Mode: tunnel mode gre ip`], [],
+  [`ip route <REMOTE-LAN> <MASK> <TUNNEL-IP-GEGENSEITE>`], [],
 )
 == Dynamic Multipoint VPN (DMVPN)
 

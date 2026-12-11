@@ -16,7 +16,19 @@
   [`ip ssh version 2`], [],
   [`line vty 0 <NUMBER>`], [],
   [`  login local`], [],
-  [`  transport input ssh`], [],
+  [`  transport input ssh|telnet ssh`], [],
+)
+
+#table(
+  theader[Konsole & VTY (vor Abgabe auf ALLEN Geräten!)],
+  [`line con 0`], [],
+  [`  logging synchronous`], [],
+  [`  exec-timeout 0 0`], [],
+  [`line vty 0 <NUMBER>`], [],
+  [`  logging synchronous`], [],
+  [`  exec-timeout 0 0`], [],
+  [`service password-encryption`], [],
+  [`! verschlüsselt Klartext-PW in der Config (password 7)`], [],
 )
 
 #table(
