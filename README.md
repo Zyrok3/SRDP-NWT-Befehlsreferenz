@@ -53,6 +53,8 @@ Die aktuelle Fassung ist auf die PLF zugeschnitten. Kapitel, die dafür nicht ge
 - AAA, VLAN/Trunk, Router-on-a-Stick, errdisable recovery, NAT-Ausnahme für VPN
 - Show- und Debug-Befehle für BGP, DMVPN, IKEv2, ZBF, EIGRP, RIP und MPLS
 - Protokoll-Tabelle um EIGRP, HSRPv2, NAT-T, LDP und traceroute ergänzt
+- Aus der PLF-Angabe (Mai 2026) und dem Bewertungsskript: statische Routen inkl. Floating Static Route, `logging synchronous` und `exec-timeout 0 0`, HSRP-Name und -Timer, GRE-Tunnel, IPsec-Werte und SA-Idle-Timeout, DHCP mit manueller Lease, ungenutzte Ports abschalten, `service password-encryption`, `logging origin-id`, Root Guard
+- CCNA: Layer-3-Switch (SVI), native VLAN und DTP (`nonegotiate`), MST, DHCP Snooping, `passive-interface default`, OSPF-Area-Authentifizierung, dynamisches NAT mit Pool
 - Layout: Tabellen brechen nicht mehr über Spalten um, keine Trennlinien mehr
 
 **Korrigiert:**
