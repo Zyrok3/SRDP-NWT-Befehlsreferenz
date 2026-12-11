@@ -8,6 +8,8 @@
   [`  router-id <ID>`], [],
   [`  network <NETWORK> <WILDCARD> area <AREA-ID>`], [],
   [`  passive-interface <INT>`], [],
+  [`  passive-interface default`], [],
+  [`  no passive-interface <INT>`], [],
   [`  default-information originate`], [],
   [`  redistribute connected|static|bgp <AS> subnets`], [],
   [`! oder direkt am Interface:`], [],
@@ -28,4 +30,8 @@
   [`ip ospf message-digest-key <ID> md5 <PW>`], [],
   [`! oder SHA per Key-Chain:`], [],
   [`ip ospf authentication key-chain <KEY-CHAIN>`], [],
+  [`! für die ganze Area statt pro Interface:`], [],
+  [`router ospf <ID>`], [],
+  [`  area <AREA-ID> authentication message-digest`], [],
+  [`! Key trotzdem am Interface: ip ospf message-digest-key`], [],
 )

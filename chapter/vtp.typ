@@ -22,6 +22,9 @@
   [`switchport trunk encapsulation dot1q`], [],
   [`switchport mode trunk`], [],
   [`switchport trunk allowed vlan <LISTE>`], [],
+  [`switchport trunk native vlan <ID>`], [],
+  [`switchport nonegotiate`], [],
+  [`! nonegotiate = DTP aus (nur bei fixem trunk/access)`], [],
   [`switchport mode access`], [],
   [`switchport access vlan <ID>`], [],
 )
@@ -30,5 +33,22 @@
   theader[Router-on-a-Stick],
   [`interface <INT>.<ID>`], [],
   [`  encapsulation dot1q <ID> [native]`], [],
+  [`  ip address <IP> <MASK>`], [],
+)
+
+#table(
+  theader[Nicht benötigte Ports deaktivieren],
+  [`interface range <INT>-<NR>, <INT>-<NR>`], [],
+  [`  shutdown`], [],
+)
+
+#table(
+  theader[Layer-3-Switch (SVI)],
+  [`ip routing`], [],
+  [`interface vlan <ID>`], [],
+  [`  ip address <IP> <MASK>`], [],
+  [`  no shutdown`], [],
+  [`interface <INT>`], [],
+  [`  no switchport`], [],
   [`  ip address <IP> <MASK>`], [],
 )

@@ -12,6 +12,12 @@
 )
 
 #table(
+  theader[Dynamisches NAT mit Pool],
+  [`ip nat pool <NAME> <START-IP> <END-IP> netmask <MASK>`], [],
+  [`ip nat inside source list <ACL> pool <NAME> [overload]`], [],
+)
+
+#table(
   theader[Port Address Translation (PAT) konfigurieren],
   [`ip access-list extended NAT`], [],
   [`  deny ip <LAN> <WC> <REMOTE-LAN> <WC>`], [],

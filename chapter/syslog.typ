@@ -24,6 +24,8 @@
   [`logging host <IP>`], [],
   [`logging host <IP> transport udp port <PORT>`], [],
   [`logging source-interface <INT>`], [],
+  [`logging origin-id string <NAME>`], [],
+  [`! oder: logging origin-id hostname`], [],
 )
 
 #table(
