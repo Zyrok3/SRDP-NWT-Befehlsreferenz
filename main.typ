@@ -3,24 +3,11 @@
 #set page(
   paper: "a4",
   flipped: true,
-  margin: (x: 0.5cm, top: 0.5cm, bottom: 0.9cm),
-  footer-descent: 35%,
-  // Fußzeile: Blattnummer + Kapitel, die auf diesem Blatt beginnen
-  footer: context {
-    let seite = here().page()
-    let kapitel = query(heading.where(level: 1))
-      .filter(h => h.location().page() == seite)
-      .map(h => h.body)
-    set text(size: 6.5pt, fill: luma(110))
-    line(length: 100%, stroke: 0.4pt + luma(190))
-    v(-2pt)
-    grid(
-      columns: (1fr, auto),
-      column-gutter: 12pt,
-      if kapitel.len() > 0 { kapitel.join([ · ]) },
-      [*Blatt #counter(page).display() / #counter(page).final().first()*],
-    )
-  },
+  margin: (x: 0.5cm, top: 0.5cm, bottom: 1cm),
+  footer-descent: 25%,
+  footer: context align(right, text(size: 8pt)[
+    #text(weight: "bold")[Blatt #counter(page).display()]#text(fill: luma(130))[ von #counter(page).final().first()]
+  ]),
 )
 #set text(font: ("Arial", "Liberation Sans"), size: 7.85pt, lang: "de")
 #show table.cell.where(y: 0): set text(weight: "bold", size: 0.7em)
