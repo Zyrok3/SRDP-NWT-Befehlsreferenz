@@ -32,6 +32,18 @@
   [`    network <PREFIX>/<LEN>`], [],
   [`    neighbor <IPv6> activate`], [],
   [`! ohne IPv4: router-id von Hand setzen`], [],
+  [`  no bgp default ipv4-unicast`], [],
+  [`! sonst wird jeder Neighbor auch in IPv4 aktiviert`], [],
+)
+
+#table(
+  theader[IPv6 Adressen / Prefix-List],
+  [`interface <INT>`], [],
+  [`  ipv6 address <PREFIX>/<LEN>`], [],
+  [`  ipv6 address <PREFIX>/64 eui-64`], [],
+  [`ipv6 prefix-list <NAME> seq <NUMBER> permit <PREFIX>/<LEN> [ge <N>] [le <N>]`], [],
+  [`route-map <NAME> permit <NUMBER>`], [],
+  [`  match ipv6 address prefix-list <NAME>`], [],
 )
 
 #table(
@@ -146,6 +158,8 @@
   [`ip bgp-community new-format`], [],
   [`route-map <NAME> permit <NUMBER>`], [],
   [`  set community <AS:NN> [additive]`], [],
+  [`  set community no-export|no-advertise|local-AS`], [],
+  [`! no-export: nicht an eBGP | no-advertise: an niemanden`], [],
   [`ip community-list <NUMBER> permit <AS:NN>`], [],
   [`route-map <NAME> permit <NUMBER>`], [],
   [`  match community <NUMBER>`], [],
@@ -183,4 +197,12 @@
   [`router bgp <AS>`], [],
   [`  auto-summary`], [],
   [`! fasst nur redistributete Netze klassenweise zusammen`], [],
+)
+
+#table(
+  theader[Origin / Redistribution mit Route-Map],
+  [`route-map <NAME> permit <NUMBER>`], [],
+  [`  set origin igp|incomplete`], [],
+  [`router bgp <AS>`], [],
+  [`  redistribute connected|static|ospf <ID> route-map <NAME>`], [],
 )
