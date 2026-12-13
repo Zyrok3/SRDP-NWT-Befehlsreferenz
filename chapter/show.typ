@@ -62,6 +62,7 @@
   [`show ip bgp neighbors <IP> advertised-routes`], [],
   [`show ip bgp neighbors <IP> routes`], [],
   [`show ip bgp neighbors <IP> received-routes`], [],
+  [`! received-routes nur mit soft-reconfiguration inbound`], [],
   [`show ip bgp regexp <REGEX>`], [],
   [`show ip bgp community`], [],
   [`show bgp ipv6 unicast [summary]`], [],
