@@ -67,7 +67,7 @@
   [2], [Local-Pref], [höher, ganzes AS / IN],
   [3], [lokal erzeugt], [network/aggregate],
   [4], [AS-Path], [kürzer / OUT (prepend)],
-  [5], [Origin], [i < e < ?],
+  [5], [Origin], [i vor e vor ?],
   [6], [MED], [niedriger / OUT],
   [7], [eBGP vor iBGP], [-],
   [8], [IGP-Metrik zum NH], [niedriger],
