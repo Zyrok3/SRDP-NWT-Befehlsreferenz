@@ -8,6 +8,8 @@
   [`ip route <IP> 255.255.255.255 <NEXT-HOP>`], [],
   [`! Host-Route, z.B. zum Tunnel-/BGP-Peer`], [],
   [`ip route 0.0.0.0 0.0.0.0 <NEXT-HOP>`], [],
+  [`ip route <NETWORK> <SUBMASK> Null0`], [],
+  [`! Null0: Summary in die Routing-Tabelle, damit BGP network greift`], [],
 )
 
 #table(

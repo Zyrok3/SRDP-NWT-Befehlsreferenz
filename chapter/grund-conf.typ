@@ -7,6 +7,7 @@
   [`hostname <NAME>`], [],
   [`no ip domain-lookup`], [],
   [`username <NAME> privilege 15 algorithm-type scrypt secret <PW>`], [],
+  [`enable secret <PW>`], [],
 )
 
 #table(
@@ -17,6 +18,8 @@
   [`line vty 0 <NUMBER>`], [],
   [`  login local`], [],
   [`  transport input ssh|telnet ssh`], [],
+  [`  access-class <ACL> in`], [],
+  [`! access-class: nur diese Quellen dürfen auf die VTYs`], [],
 )
 
 #table(
@@ -37,4 +40,16 @@
   [`aaa authentication login <LISTE> local`], [],
   [`line con 0`], [],
   [`  login authentication <LISTE>`], [],
+)
+
+#table(
+  theader[Absicherung / Sonstiges],
+  [`banner motd #<TEXT>#`], [],
+  [`login block-for <SEK> attempts <N> within <SEK>`], [],
+  [`ip ssh time-out <SEK>`], [],
+  [`ip ssh authentication-retries <N>`], [],
+  [`ip http server`], [],
+  [`ip http secure-server`], [],
+  [`ip default-gateway <IP>`], [],
+  [`! default-gateway: L2-Switch / Gerät ohne ip routing`], [],
 )

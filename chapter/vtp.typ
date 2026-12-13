@@ -52,3 +52,9 @@
   [`  no switchport`], [],
   [`  ip address <IP> <MASK>`], [],
 )
+
+#table(
+  theader[SPAN (Port Mirroring)],
+  [`monitor session <NR> source interface <INT> [rx|tx|both]`], [],
+  [`monitor session <NR> destination interface <INT>`], [],
+)

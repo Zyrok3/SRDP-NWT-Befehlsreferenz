@@ -6,7 +6,7 @@
   theader[Anlegen einer Class-Map (match-any = ODER)],
   [`class-map type inspect match-any <CLASSMAP-NAME>`], [],
   [`  match access-group name <ACCESS-LIST>`], [],
-  [`  match protocol tcp|udp|icmp`], [],
+  [`  match protocol tcp|udp|icmp|http|https|ssh|dns`], [],
 )
 
 #table(

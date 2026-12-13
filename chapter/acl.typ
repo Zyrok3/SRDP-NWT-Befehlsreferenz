@@ -31,3 +31,31 @@
   [`  ip access-group <ACL> in`], [],
   [`! Rückverkehr wird dynamisch in der ACL geöffnet`], [],
 )
+
+#table(
+  theader[Reflexive ACL],
+  [`ip access-list extended <OUT-ACL>`], [],
+  [`  permit tcp|udp|icmp any any reflect <REFL>`], [],
+  [`ip access-list extended <IN-ACL>`], [],
+  [`  evaluate <REFL>`], [],
+  [`  deny ip any any`], [],
+  [`! OUT-ACL out, IN-ACL in am selben Interface`], [],
+)
+
+#table(
+  theader[Zeitgesteuerte ACL],
+  [`time-range <NAME>`], [],
+  [`  periodic weekdays 08:00 to 17:00`], [],
+  [`ip access-list extended <ACL>`], [],
+  [`  permit tcp any any eq <PORT> time-range <NAME>`], [],
+)
+
+#table(
+  theader[Dynamische ACL (Lock-and-Key)],
+  [`username <NAME> password <PW>`], [],
+  [`username <NAME> autocommand access-enable host timeout <MIN>`], [],
+  [`ip access-list extended <ACL>`], [],
+  [`  permit tcp any host <ROUTER-IP> eq telnet`], [],
+  [`  dynamic <NAME> timeout <MIN> permit ip any any`], [],
+  [`! erst nach Telnet-Login auf den Router offen`], [],
+)

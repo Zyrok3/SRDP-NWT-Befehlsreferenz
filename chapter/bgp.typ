@@ -24,3 +24,15 @@
   [`! next-hop-self auf iBGP-/Confed-Peers, sonst NH unerreichbar`], [],
   [`! Idle/Active = keine Session -> Route, AS, Quelle prüfen`], [],
 )
+
+#table(
+  theader[Aggregation / Route Reflector / Limits],
+  [`router bgp <AS>`], [],
+  [`  aggregate-address <NETWORK> <SUBMASK> [summary-only]`], [],
+  [`! summary-only = nur das Aggregat, keine Einzelnetze`], [],
+  [`  neighbor <IP> next-hop-self all`], [],
+  [`! all = auch für reflektierte iBGP-Routen (am RR)`], [],
+  [`  bgp cluster-id <ID>`], [],
+  [`! redundante RRs: gleiche cluster-id`], [],
+  [`  neighbor <IP> maximum-prefix <N> [<SCHWELLE-%>] [warning-only]`], [],
+)
