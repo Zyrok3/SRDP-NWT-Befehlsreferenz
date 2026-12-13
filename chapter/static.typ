@@ -15,7 +15,7 @@
 #table(
   theader[Floating Static Route (Backup)],
   [`ip route <NETWORK> <SUBMASK> <NEXT-HOP> <AD>`], [],
-  [`! AD höher als die Hauptroute (z.B. 10), nur aktiv, wenn diese wegfällt`], [],
+  [`! AD höher als die Hauptroute (statisch: z.B. 10, gegen OSPF: > 110), nur aktiv, wenn diese wegfällt`], [],
   [`ip route <NETWORK> <SUBMASK> <NEXT-HOP> track <TRACK-NUMBER>`], [],
   [`! Route verschwindet, wenn der Track down ist (IP SLA)`], [],
 )

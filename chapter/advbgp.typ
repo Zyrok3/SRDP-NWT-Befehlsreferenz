@@ -67,7 +67,7 @@
   [2], [Local-Pref], [höher, ganzes AS / IN],
   [3], [lokal erzeugt], [network/aggregate],
   [4], [AS-Path], [kürzer / OUT (prepend)],
-  [5], [Origin], [i < e < ?],
+  [5], [Origin], [i vor e vor ?],
   [6], [MED], [niedriger / OUT],
   [7], [eBGP vor iBGP], [-],
   [8], [IGP-Metrik zum NH], [niedriger],
@@ -104,7 +104,7 @@
   theader[MED (Multi-Exit Discriminator)],
   [`route-map <MAP-NAME> permit <NUMBER>`], [],
   [`  set metric <VALUE>`], [],
-  [`bgp always-compare-med`], [],
+  [`! optional, auch MED aus versch. AS vergleichen: bgp always-compare-med`], [],
 )
 #table(
   theader[Weight Attribute],
@@ -178,9 +178,9 @@
   theader[BGP Multipath],
   [`router bgp <AS>`], [],
   [`  maximum-paths <NUMBER>`], [],
-  [`! eBGP, gleiche Attribute bis inkl. AS-Path-Länge`], [],
+  [`! Weight, LP, Origin, MED, IGP-Metrik gleich, AS-Path identisch`], [],
   [`  bgp bestpath as-path multipath-relax`], [],
-  [`! eBGP über verschiedene Nachbar-ASe`], [],
+  [`! AS-Path nur gleich lang -> auch über versch. Provider`], [],
   [`  maximum-paths ibgp <NUMBER>`], [],
 )
 
