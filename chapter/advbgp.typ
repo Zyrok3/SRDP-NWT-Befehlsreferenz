@@ -104,7 +104,7 @@
   theader[MED (Multi-Exit Discriminator)],
   [`route-map <MAP-NAME> permit <NUMBER>`], [],
   [`  set metric <VALUE>`], [],
-  [`bgp always-compare-med`], [],
+  [`! optional, auch MED aus versch. AS vergleichen: bgp always-compare-med`], [],
 )
 #table(
   theader[Weight Attribute],
