@@ -178,9 +178,9 @@
   theader[BGP Multipath],
   [`router bgp <AS>`], [],
   [`  maximum-paths <NUMBER>`], [],
-  [`! eBGP, gleiche Attribute bis inkl. AS-Path-Länge`], [],
+  [`! Weight, LP, Origin, MED, IGP-Metrik gleich, AS-Path identisch`], [],
   [`  bgp bestpath as-path multipath-relax`], [],
-  [`! eBGP über verschiedene Nachbar-ASe`], [],
+  [`! AS-Path nur gleich lang -> auch über versch. Provider`], [],
   [`  maximum-paths ibgp <NUMBER>`], [],
 )
 
