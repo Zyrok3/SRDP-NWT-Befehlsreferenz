@@ -33,6 +33,10 @@
   [`  set transform-set <NAME>`], [],
   [`  match address <ACL>`], [],
   [`  set peer <IP>`], [],
+  [`  set pfs group14`], [],
+  [`  set security-association lifetime seconds <SEK>`], [],
+  [`  set ikev2-profile <IKEV2-PROF>`], [],
+  [`! ikev2-profile nur bei IKEv2-Crypto-Map`], [],
   [`! ACL auf der Gegenseite spiegelbildlich`], [],
 )
 
@@ -46,6 +50,21 @@
   theader[SA-Idle-Timeout (global)],
   [`crypto ipsec security-association idle-time <SEK>`], [],
   [`! 4 Stunden = 14400`], [],
+)
+
+== IPsec-VTI mit IKEv1
+
+#table(
+  theader[ISAKMP-Policy, Key, Transform-Set wie oben, dann:],
+  [`crypto ipsec profile <IPSEC-PROF>`], [],
+  [`  set transform-set <NAME>`], [],
+  [`interface Tunnel<NR>`], [],
+  [`  ip address <IP> <MASK>`], [],
+  [`  tunnel source <INT>`], [],
+  [`  tunnel destination <PEER-IP>`], [],
+  [`  tunnel mode ipsec ipv4`], [],
+  [`  tunnel protection ipsec profile <IPSEC-PROF>`], [],
+  [`! keine Crypto-Map, Routing über den Tunnel`], [],
 )
 
 == GRE-Tunnel (Point-to-Point)
@@ -111,6 +130,18 @@
   [`  set transform-set <TS>`], [],
   [`interface Tunnel0`], [],
   [`  tunnel protection ipsec profile <PROFIL>`], [],
+)
+
+== IKEv2 Proposal / Policy
+
+#table(
+  theader[Eigenes Proposal (sonst Smart Defaults)],
+  [`crypto ikev2 proposal <PROP>`], [],
+  [`  encryption aes-cbc-256`], [],
+  [`  integrity sha256`], [],
+  [`  group 14`], [],
+  [`crypto ikev2 policy <POL>`], [],
+  [`  proposal <PROP>`], [],
 )
 
 == FlexVPN Site-to-Site (sVTI)
@@ -255,4 +286,23 @@
   [`  tunnel source <INT>`], [],
   [`  tunnel destination <IP>`], [],
   [`  tunnel protection ipsec profile IPSEC_PROFILE`], []
+)
+
+=== Config Exchange (Adresse + Routen per IKEv2)
+
+#table(
+  theader[Hub],
+  [`ip local pool <POOL> <START-IP> <END-IP>`], [],
+  [`crypto ikev2 authorization policy <AUTH-POL>`], [],
+  [`  pool <POOL>`], [],
+  [`  route set remote ipv4 <NETWORK> <SUBMASK>`], [],
+)
+
+#table(
+  theader[Spoke / Client],
+  [`crypto ikev2 authorization policy <AUTH-POL>`], [],
+  [`  route accept any`], [],
+  [`interface Tunnel<NR>`], [],
+  [`  ip address negotiated`], [],
+  [`! Policy im Profil: aaa authorization group psk list <LISTE> <AUTH-POL>`], [],
 )

@@ -20,6 +20,7 @@
   theader[Syslog Konfiguration],
   [`service timestamps log datetime msec`], [],
   [`logging on`], [],
+  [`logging buffered [<GRÖSSE>] [<LVL>]`], [],
   [`logging trap <LVL>`], [],
   [`logging host <IP>`], [],
   [`logging host <IP> transport udp port <PORT>`], [],

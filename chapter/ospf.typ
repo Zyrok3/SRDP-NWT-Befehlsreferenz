@@ -22,6 +22,10 @@
   [`ip ospf priority <0-255>`], [],
   [`! 0 = nie DR (DMVPN-Spokes Phase 2)`], [],
   [`ip ospf network broadcast|point-to-point|point-to-multipoint`], [],
+  [`ip ospf cost <N>`], [],
+  [`router ospf <ID>`], [],
+  [`  auto-cost reference-bandwidth <MBIT>`], [],
+  [`! reference-bandwidth auf allen Routern gleich`], [],
 )
 
 #table(
