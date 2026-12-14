@@ -7,6 +7,9 @@
   [`class-map type inspect match-any <CLASSMAP-NAME>`], [],
   [`  match access-group name <ACCESS-LIST>`], [],
   [`  match protocol tcp|udp|icmp|http|https|ssh|dns`], [],
+  [`class-map type inspect match-all <CLASSMAP-NAME>`], [],
+  [`! match-all = UND, z.B. ACL (wer) + match protocol icmp (was)`], [],
+  [`  match class-map <ANDERE-CLASSMAP>`], [],
 )
 
 #table(

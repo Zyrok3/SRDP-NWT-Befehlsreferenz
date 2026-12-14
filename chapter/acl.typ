@@ -21,6 +21,8 @@
   [`interface <INT>`], [],
   [`  ip access-group <NAME> in|out`], [],
   [`! am Ende immer implizites deny ip any any`], [],
+  [`no ip access-list extended <NAME>`], [],
+  [`! vor dem Neu-Einfügen löschen, sonst bleiben alte Einträge`], [],
 )
 
 #table(
