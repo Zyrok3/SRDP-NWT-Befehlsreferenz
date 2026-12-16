@@ -27,7 +27,7 @@
 // In der Nur-Befehle-Version (4 Seiten) entfallen diese Tabellen (am wenigsten wichtig)
 #let nb-weg = ()
 // Minimal-Version: diese Tabellen entfallen
-#let min-weg = ("DHCP", "DHCP Snooping / ARP Inspection", "ACL", "ACE-Syntax (extended)", "Port-Aliase", "Protokolle in ACLs", "CBAC", "Dynamische ACL (Lock-and-Key)", "VTP", "STP", "STP-Security / MST", "HSRP", "Statische Routen", "RIP", "RIP-Authentication", "Key-Chain", "OSPF", "OSPF erweitert / Authentication", "EIGRP", "NAT / PAT", "Routing / HSRP / NAT / DHCP / ACL", "EtherChannel", "BGP")
+#let min-weg = ("DHCP", "DHCP Snooping / ARP Inspection", "ACL", "ACE-Syntax (extended)", "Port-Aliase", "Protokolle in ACLs", "CBAC", "Dynamische ACL (Lock-and-Key)", "VTP", "STP", "STP-Security / MST", "HSRP", "Statische Routen", "RIP", "RIP-Authentication", "Key-Chain", "OSPF", "OSPF erweitert / Authentication", "EIGRP", "NAT / PAT", "Routing / HSRP / NAT / DHCP / ACL", "EtherChannel", "BGP", "GRE")
 // Minimal-Version: Show-Befehle zu entfallenen Themen
 #let min-show = ("show ip eigrp", "show ip rip", "show ip ospf", "show standby", "show ip nat", "show ip dhcp", "show access-lists", "show spanning-tree", "show vtp", "show ip route static", "show etherchannel", "show interfaces etherchannel")
 #let weg(title) = (nur-befehle and nb-weg.contains(title)) or (minimal and min-weg.contains(title))
@@ -622,7 +622,7 @@
 // =====================================================================
 = Show-Befehle
 
-#tbl("EtherChannel / Port-Security / SPAN / Snooping", (
+#tbl(if minimal { "Port-Security / SPAN / Snooping" } else { "EtherChannel / Port-Security / SPAN / Snooping" }, (
   sh("show etherchannel summary", "S", "Bündel, Mitglieder, Protokoll", short: "sh eth sum"),
   sh("show etherchannel port-channel", "S", "Port-Channel-Details", short: "sh eth po"),
   sh("show interfaces etherchannel", "S", "Lastverteilung, Status", short: "sh int ether"),
