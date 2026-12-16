@@ -42,11 +42,9 @@
 #include "chapter/etherchannel.typ"
 #include "chapter/portsecurity.typ"
 #include "chapter/dhcp.typ"
-#include "chapter/nat.typ"
 #include "chapter/hsrp.typ"
 
 // ---------- Routing ----------
-#include "chapter/static.typ"
 #include "chapter/rip.typ"
 #include "chapter/ospf.typ"
 #include "chapter/eigrp.typ"
@@ -66,6 +64,12 @@
 #include "chapter/syslog.typ"
 #include "chapter/show.typ"
 #include "chapter/protokolle.typ"
+
+// Basics: standardmäßig ausgeblendet. Einblenden mit: typst compile --input basics=true main.typ
+#if sys.inputs.at("basics", default: "false") == "true" {
+  colbreak()
+  include "chapter/basics.typ"
+}
 
 #colbreak()
 #image("chapter/nwt-happy.png", width: 100%)

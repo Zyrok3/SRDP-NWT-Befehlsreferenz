@@ -8,7 +8,7 @@
   [`  match access-group name <ACCESS-LIST>`], [],
   [`  match protocol tcp|udp|icmp|http|https|ssh|dns`], [],
   [`class-map type inspect match-all <CLASSMAP-NAME>`], [],
-  [`! match-all = UND, z.B. ACL (wer) + match protocol icmp (was)`], [],
+  [`! match-all = UND`], [],
   [`  match class-map <ANDERE-CLASSMAP>`], [],
 )
 
@@ -42,7 +42,7 @@
 #table(
   theader[Regeln],
   [`! inspect = stateful, nur TCP/UDP/ICMP`], [],
-  [`! pass = eine Richtung -> OSPF/EIGRP/GRE/ESP/HSRP in BEIDE`], [],
+  [`! pass: nur eine Richtung (Gegenrichtung extra)`], [],
   [`! ohne zone-pair mit self: alles zum Router erlaubt`], [],
   [`! intra-zone (z.B. DMVPN->DMVPN) erlaubt`], [],
   [`! Tunnel-Interface in eigene Zone`], [],

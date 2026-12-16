@@ -19,7 +19,6 @@
   [`spanning-tree bpduguard enable`], [],
   [`spanning-tree portfast bpduguard default`], [],
   [`spanning-tree guard root`], [],
-  [`! root guard: Port Richtung Access-Switch, dort darf keine Root sein`], [],
 )
 
 #table(
@@ -31,5 +30,4 @@
   [`  instance <ID> vlan <LISTE>`], [],
   [`spanning-tree mst <ID> root primary|secondary`], [],
   [`spanning-tree mst <ID> priority <NUMBER>`], [],
-  [`! name, revision, instances auf allen Switches gleich`], [],
 )
