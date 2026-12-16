@@ -21,3 +21,7 @@ build-tabelle:
 # Build Befehlstabelle mit nur einer Spalte (Befehle)
 build-tabelle-befehle:
   typst compile --input nur-befehle=true ./befehlstabelle.typ Befehlstabelle_nur_Befehle.pdf
+
+# Build Befehlsreferenz minimal
+build-minimal:
+  typst compile --input minimal=true ./befehlstabelle.typ Befehlsreferenz_minimal.pdf

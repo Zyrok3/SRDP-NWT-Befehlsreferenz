@@ -4,6 +4,7 @@
 // Basics sind standardmäßig ausgeblendet und stehen (wenn eingeblendet) am Ende.
 
 #let stand = sys.inputs.at("stand", default: datetime.today().display("[day].[month].[year]"))
+#let minimal = sys.inputs.at("minimal", default: "false") == "true"
 #let nur-befehle = sys.inputs.at("nur-befehle", default: "false") == "true"
 #let mit-basics = sys.inputs.at("basics", default: "false") == "true"
 
@@ -25,7 +26,12 @@
 // Zeile: (Befehl, Gerät, Modus (wird nicht angezeigt), Beschreibung, Kürzel)
 // In der Nur-Befehle-Version (4 Seiten) entfallen diese Tabellen (am wenigsten wichtig)
 #let nb-weg = ()
-#let tbl(title, rows) = if nur-befehle and nb-weg.contains(title) { [] } else { block(breakable: false, above: 1em, below: 0em, width: 100%, table(
+// Minimal-Version: diese Tabellen entfallen
+#let min-weg = ("DHCP", "DHCP Snooping / ARP Inspection", "ACL", "ACE-Syntax (extended)", "Port-Aliase", "Protokolle in ACLs", "CBAC", "Dynamische ACL (Lock-and-Key)", "VTP", "STP", "STP-Security / MST", "HSRP", "Statische Routen", "RIP", "RIP-Authentication", "Key-Chain", "OSPF", "OSPF erweitert / Authentication", "EIGRP", "NAT / PAT", "Routing / HSRP / NAT / DHCP / ACL")
+// Minimal-Version: Show-Befehle zu entfallenen Themen
+#let min-show = ("show ip eigrp", "show ip rip", "show ip ospf", "show standby", "show ip nat", "show ip dhcp", "show access-lists", "show spanning-tree", "show vtp", "show ip route static")
+#let weg(title) = (nur-befehle and nb-weg.contains(title)) or (minimal and min-weg.contains(title))
+#let tbl(title, rows) = if weg(title) { [] } else { block(breakable: false, above: 1em, below: 0em, width: 100%, table(
   columns: if nur-befehle { (1fr,) } else { (3fr, 2.6fr) },
   inset: (x: 3pt, y: 2.7pt),
   stroke: none,
@@ -37,7 +43,7 @@
     ..(if nur-befehle { ([Befehl],) } else { ([Befehl], [Beschreibung]) }).map(c => text(weight: "bold", size: 0.9em, fill: luma(90), c)),
     table.hline(stroke: 0.4pt + luma(120)),
   ),
-  ..rows.map(r => if nur-befehle { (raw(r.at(0)),) } else { (raw(r.at(0)), r.at(3)) }).flatten(),
+  ..rows.filter(r => not (minimal and min-show.any(k => r.at(0).contains(k)))).map(r => if nur-befehle { (raw(r.at(0)),) } else { (raw(r.at(0)), r.at(3)) }).flatten(),
 )) }
 
 // Show-/Debug-Befehle: immer Privileged
@@ -48,7 +54,7 @@
 
 // Einfache Tabelle mit eigenen Spalten
 // only: Spalte, die in der Nur-Befehle-Version erhalten bleibt (sonst entfällt die Tabelle)
-#let tbl2(title, heads, cols, rows, only: none) = if nur-befehle and only == none { [] } else {
+#let tbl2(title, heads, cols, rows, only: none) = if weg(title) or (nur-befehle and only == none) { [] } else {
   let cs = if nur-befehle { (1fr,) } else { cols }
   block(breakable: false, above: 1em, below: 0em, width: 100%, table(
     columns: cs,
@@ -68,7 +74,7 @@
 
 // ---------- Titel ----------
 #show: it => if nur-befehle { columns(2, gutter: 0.6cm, it) } else { it }
-#align(center)[#text(size: 15pt, weight: "bold")[Befehlsreferenz]]
+#align(center)[#text(size: 15pt, weight: "bold")[Befehlsreferenz#if minimal [ minimal]]]
 
 // =====================================================================
 = Switching / Layer 2
@@ -527,14 +533,6 @@
   ([IKEv2], [udp 500 / 4500], [–]),
   ([GRE], [gre], [–]),
   ([BGP], [tcp 179], [–]),
-))
-
-#tbl("Reflexive / Zeitgesteuerte ACL", (
-  c("permit tcp|udp|icmp any any reflect <refl>", "Reflexive ACL (OUT-ACL)"),
-  c("evaluate <refl>", "Rückverkehr zulassen (IN-ACL)"),
-  c("time-range <name>", "Zeitbereich"),
-  c("periodic weekdays 08:00 to 17:00", "Zeitraum (time-range)"),
-  c("permit tcp any any eq <port> time-range <name>", "Regel mit Zeitbereich (ACL)"),
 ))
 
 #tbl("CBAC", (
