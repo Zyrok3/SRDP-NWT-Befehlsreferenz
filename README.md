@@ -10,6 +10,12 @@ Befehlsreferenz für die praktische Leistungsfeststellung (PLF) und die schriftl
 
 Die aktuelle Versionsnummer steht oben im Abzeichen, im Dateinamen und im PDF selbst unter dem Titel (mit Datum). So sieht man auch auf einem Ausdruck, ob er aktuell ist.
 
+### Abgegebene Fassungen
+
+| Version | Datum | Wofür |
+|---|---|---|
+| [v2.7](https://github.com/Zyrok3/SRDP-NWT-Befehlsreferenz/releases/tag/v2.7) | 16.12.2026 | an Prof. Schöndorfer geschickt, für die PLF am 18.12.2026 |
+
 ## Versionen
 
 Bei jeder Änderung am Inhalt (`main.typ`, `chapter/`) auf `main` baut GitHub das PDF automatisch neu und zählt die Version um eins hoch (v2.0, v2.1, v2.2, …). Änderungen nur an der README oder am Workflow erzeugen keine neue Version. Niemand muss dafür etwas extra tun. Alle bisherigen Versionen findet man unter [Releases](https://github.com/Zyrok3/SRDP-NWT-Befehlsreferenz/releases). Den Ablauf steuert `.github/workflows/build.yml`.
