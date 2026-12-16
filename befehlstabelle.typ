@@ -23,7 +23,9 @@
 
 // ---------- Bausteine ----------
 // Zeile: (Befehl, Gerät, Modus (wird nicht angezeigt), Beschreibung, Kürzel)
-#let tbl(title, rows) = block(breakable: false, above: 1em, below: 0em, width: 100%, table(
+// In der Nur-Befehle-Version (4 Seiten) entfallen diese Tabellen (am wenigsten wichtig)
+#let nb-weg = ("Debug", "Nachbarn / SSH / Zeit / Sicherheit", "IPv6", "Syslog erweitert", "Allgemein / Interfaces / VLAN / STP", "Key-Chain", "RIP-Authentication")
+#let tbl(title, rows) = if nur-befehle and nb-weg.contains(title) { [] } else { block(breakable: false, above: 1em, below: 0em, width: 100%, table(
   columns: if nur-befehle { (1fr,) } else { (3fr, 2.6fr) },
   inset: (x: 3pt, y: 2.7pt),
   stroke: none,
@@ -36,7 +38,7 @@
     table.hline(stroke: 0.4pt + luma(120)),
   ),
   ..rows.map(r => if nur-befehle { (raw(r.at(0)),) } else { (raw(r.at(0)), r.at(3)) }).flatten(),
-))
+)) }
 
 // Show-/Debug-Befehle: immer Privileged
 #let sh(cmd, dev, desc, short: "") = (cmd, dev, "PRIV", desc, short)
