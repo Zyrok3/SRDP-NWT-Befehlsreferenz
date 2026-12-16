@@ -4,6 +4,7 @@
 // Basics stehen am Ende auf eigenen Seiten und lassen sich so weglassen oder nicht mitdrucken.
 
 #let stand = sys.inputs.at("stand", default: datetime.today().display("[day].[month].[year]"))
+#let nur-befehle = sys.inputs.at("nur-befehle", default: "false") == "true"
 #let mit-basics = sys.inputs.at("basics", default: "true") != "false"
 
 #set document(title: [Befehlstabelle], author: "5AX")
@@ -23,18 +24,18 @@
 // ---------- Bausteine ----------
 // Zeile: (Befehl, Gerät, Modus (wird nicht angezeigt), Beschreibung, Kürzel)
 #let tbl(title, rows) = block(breakable: false, above: 1em, below: 0em, width: 100%, table(
-  columns: (3fr, 2.6fr),
+  columns: if nur-befehle { (1fr,) } else { (3fr, 2.6fr) },
   inset: (x: 3pt, y: 2.7pt),
   stroke: none,
   align: left + horizon,
   fill: (_, y) => if y >= 2 and calc.even(y) { luma(240) } else { none },
   table.header(
-    table.cell(colspan: 2, inset: (x: 3pt, y: 3pt), text(weight: "bold", size: 8pt, title)),
+    table.cell(colspan: if nur-befehle { 1 } else { 2 }, inset: (x: 3pt, y: 3pt), text(weight: "bold", size: 8pt, title)),
     table.hline(stroke: 1.2pt + black),
-    ..([Befehl], [Beschreibung]).map(c => text(weight: "bold", size: 0.9em, fill: luma(90), c)),
+    ..(if nur-befehle { ([Befehl],) } else { ([Befehl], [Beschreibung]) }).map(c => text(weight: "bold", size: 0.9em, fill: luma(90), c)),
     table.hline(stroke: 0.4pt + luma(120)),
   ),
-  ..rows.map(r => (raw(r.at(0)), r.at(3))).flatten(),
+  ..rows.map(r => if nur-befehle { (raw(r.at(0)),) } else { (raw(r.at(0)), r.at(3)) }).flatten(),
 ))
 
 // Show-/Debug-Befehle: immer Privileged
@@ -44,22 +45,27 @@
 #let c(cmd, desc) = (cmd, "", "", desc, "")
 
 // Einfache Tabelle mit eigenen Spalten
-#let tbl2(title, heads, cols, rows) = block(breakable: false, above: 1em, below: 0em, width: 100%, table(
-  columns: cols,
-  inset: (x: 3pt, y: 2.7pt),
-  stroke: none,
-  align: left + horizon,
-  fill: (_, y) => if y >= 2 and calc.even(y) { luma(240) } else { none },
-  table.header(
-    table.cell(colspan: cols.len(), inset: (x: 3pt, y: 3pt), text(weight: "bold", size: 8pt, title)),
-    table.hline(stroke: 1.2pt + black),
-    ..heads.map(c => text(weight: "bold", size: 0.9em, fill: luma(90), c)),
-    table.hline(stroke: 0.4pt + luma(120)),
-  ),
-  ..rows.flatten(),
-))
+// only: Spalte, die in der Nur-Befehle-Version erhalten bleibt (sonst entfällt die Tabelle)
+#let tbl2(title, heads, cols, rows, only: none) = if nur-befehle and only == none { [] } else {
+  let cs = if nur-befehle { (1fr,) } else { cols }
+  block(breakable: false, above: 1em, below: 0em, width: 100%, table(
+    columns: cs,
+    inset: (x: 3pt, y: 2.7pt),
+    stroke: none,
+    align: left + horizon,
+    fill: (_, y) => if y >= 2 and calc.even(y) { luma(240) } else { none },
+    table.header(
+      table.cell(colspan: cs.len(), inset: (x: 3pt, y: 3pt), text(weight: "bold", size: 8pt, title)),
+      table.hline(stroke: 1.2pt + black),
+      ..(if nur-befehle { (heads.at(only),) } else { heads }).map(c => text(weight: "bold", size: 0.9em, fill: luma(90), c)),
+      table.hline(stroke: 0.4pt + luma(120)),
+    ),
+    ..(if nur-befehle { rows.map(r => r.at(only)) } else { rows.flatten() }),
+  ))
+}
 
 // ---------- Titel ----------
+#show: it => if nur-befehle { columns(2, gutter: 0.6cm, it) } else { it }
 #align(center)[#text(size: 15pt, weight: "bold")[Befehlsreferenz]]
 
 // =====================================================================
@@ -391,7 +397,7 @@
   ("access-class <name|nr> in|out", "R", "LINE", "ACL auf VTY (Zugriff aufs Gerät)", "access-class"),
 ))
 
-#tbl2("ACE-Syntax (extended)", ([Teil], [Format]), (1.2fr, 5fr), (
+#tbl2("ACE-Syntax (extended)", ([Teil], [Format]), (1.2fr, 5fr), only: 1, (
   ([Regel], [#raw("{permit|deny} <protokoll> <quelle> [<ports>] <ziel> [<ports>] [established] [log] [time-range <name>]")]),
   ([Protokoll], [#raw("ip | tcp | udp | icmp | ospf | eigrp | gre | esp | ahp")]),
   ([Adresse], [#raw("<ip> <wildcard> | any | host <ip>")]),
@@ -404,6 +410,20 @@
   ([smtp], [25], [TCP]), ([pop3], [110], [TCP]), ([www], [80], [TCP]),
   ([telnet], [23], [TCP]), ([bootps / bootpc], [67 / 68], [UDP]),
   ([isakmp / non500-isakmp], [500 / 4500], [UDP]), ([snmp], [161], [UDP]),
+))
+
+#tbl2("Protokolle in ACLs", ([Protokoll], [Port / Protokoll], [Multicast]), (1.2fr, 2fr, 2.4fr), (
+  ([OSPF], [ospf], [224.0.0.5 (alle Router), 224.0.0.6 (DR/BDR)]),
+  ([EIGRP], [eigrp], [224.0.0.10]),
+  ([RIP], [udp 520], [224.0.0.9]),
+  ([LDP], [udp/tcp 646], [224.0.0.2]),
+  ([HSRP], [udp 1985], [v1: 224.0.0.2, v2: 224.0.0.102]),
+  ([Syslog], [udp 514], [–]),
+  ([ISAKMP / NAT-T], [udp 500 / udp 4500], [–]),
+  ([IPsec ESP / AH], [esp / ahp], [–]),
+  ([IKEv2], [udp 500 / 4500], [–]),
+  ([GRE], [gre], [–]),
+  ([BGP], [tcp 179], [–]),
 ))
 
 #tbl("CBAC", (
@@ -484,11 +504,6 @@
   c("module(load=\"imudp\")\ninput(type=\"imudp\" port=\"514\")", "Linux rsyslog.conf: UDP 514 empfangen"),
 ))
 
-#tbl2("Syslog-Level", ([Level], [Name]), (1fr, 4fr), (
-  ([0], [Emergency]), ([1], [Alert]), ([2], [Critical]), ([3], [Error]),
-  ([4], [Warning]), ([5], [Notice]), ([6], [Informational]), ([7], [Debug]),
-))
-
 #tbl("Show: EIGRP / RIP / BGP / MPLS / VPN / ZBF", (
   sh("show ip eigrp neighbors|topology", "R", "EIGRP-Nachbarn / Topologie"),
   sh("show ip rip database", "R", "RIP-Datenbank"),
@@ -563,29 +578,10 @@
   sh("show control-plane host open-ports", "A", "Offene Ports der Control Plane", short: "sh ctrl-plane host open-ports"),
 ))
 
-#tbl2("Protokolle in ACLs", ([Protokoll], [Port / Protokoll], [Multicast]), (1.2fr, 2fr, 2.4fr), (
-  ([OSPF], [ospf], [224.0.0.5 (alle Router), 224.0.0.6 (DR/BDR)]),
-  ([EIGRP], [eigrp], [224.0.0.10]),
-  ([RIP], [udp 520], [224.0.0.9]),
-  ([LDP], [udp/tcp 646], [224.0.0.2]),
-  ([HSRP], [udp 1985], [v1: 224.0.0.2, v2: 224.0.0.102]),
-  ([Syslog], [udp 514], [–]),
-  ([ISAKMP / NAT-T], [udp 500 / udp 4500], [–]),
-  ([IPsec ESP / AH], [esp / ahp], [–]),
-  ([IKEv2], [udp 500 / 4500], [–]),
-  ([GRE], [gre], [–]),
-  ([BGP], [tcp 179], [–]),
-  ([DHCP], [udp 67/68], [–]),
-  ([DNS], [tcp/udp 53], [–]),
-  ([SSH / Telnet], [tcp 22 / tcp 23], [–]),
-  ([HTTP / HTTPS], [tcp 80 / tcp 443], [–]),
-  ([traceroute], [udp 33434–33534], [–]),
-))
-
 // =====================================================================
 // Basics (Grundlagen): am Ende, mit --input basics=false weglassen
 #if mit-basics [
-  #pagebreak()
+  #if nur-befehle { colbreak() } else { pagebreak() }
   #align(center)[#text(size: 13pt, weight: "bold")[Basics (Grundlagen)]]
 
   #tbl("Grundkonfiguration / Management", (

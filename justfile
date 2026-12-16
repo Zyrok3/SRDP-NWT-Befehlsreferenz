@@ -17,3 +17,7 @@ build-basics:
 # Build Befehlstabelle (hochkant)
 build-tabelle:
   typst compile ./befehlstabelle.typ Befehlstabelle.pdf
+
+# Build Befehlstabelle mit nur einer Spalte (Befehle)
+build-tabelle-befehle:
+  typst compile --input nur-befehle=true ./befehlstabelle.typ Befehlstabelle_nur_Befehle.pdf
