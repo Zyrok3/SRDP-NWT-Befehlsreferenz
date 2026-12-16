@@ -455,26 +455,6 @@
 ))
 
 // =====================================================================
-= WAN (Layer 2)
-
-#tbl("HDLC / PPP / PPPoE", (
-  ("encapsulation hdlc", "R", "IF", "HDLC (seriell)", "enc hdlc"),
-  ("encapsulation ppp", "R", "IF", "PPP (seriell)", "enc ppp"),
-  ("ppp authentication pap|chap|chap pap|pap chap", "R", "IF", "PPP-Authentifizierung", "ppp auth"),
-  ("ppp chap hostname <user>", "R", "IF", "CHAP-Benutzername", "ppp c h"),
-  ("ppp chap password <pw>", "R", "IF", "CHAP-Passwort", "ppp c p"),
-  ("compress predictor", "R", "IF", "Kompression", "comp pred"),
-  ("ppp quality <0-100>", "R", "IF", "Mindest-Linkqualität in %", "ppp qual"),
-  ("ppp multilink group <nr>", "R", "IF", "Links bündeln", "ppp multi"),
-  ("interface dialer <nr>", "R", "CONF", "Dialer-Interface", "int d"),
-  ("ip address negotiated", "R", "IF", "IP per PPP aushandeln", "ip add n"),
-  ("ip mtu 1492", "R", "IF", "MTU für PPPoE-Header", "ip mtu"),
-  ("dialer pool <nr>", "R", "IF", "Dialer-Pool", "dial p"),
-  ("pppoe enable", "R", "IF", "PPPoE-Client ein", "pppoe en"),
-  ("pppoe-client dial-pool-number <nr>", "R", "IF", "Physisches Interface an Dialer-Pool", "pppoe-c dial-p"),
-))
-
-// =====================================================================
 = Betrieb
 
 #tbl("Syslog / Debug / Uhrzeit / Nachbarn", (
@@ -573,14 +553,12 @@
   sh("show sdm prefer", "S", "Aktives SDM-Template", short: "sh sdm pref"),
 ))
 
-#tbl("Nachbarn / SSH / Zeit / WAN / Sicherheit", (
+#tbl("Nachbarn / SSH / Zeit / Sicherheit", (
   sh("show cdp|lldp neighbors [detail]", "A", "Direkte Nachbarn", short: "sh cdp nei det"),
   sh("show cdp|lldp [traffic|entry <gerät>]", "A", "Status, Statistik, Nachbar", short: "sh cdp"),
   sh("show ip ssh", "A", "SSH-Status und Version", short: "sh ip ssh"),
   sh("show crypto key mypubkey rsa", "A", "Öffentlicher RSA-Schlüssel", short: "sh cry key mypub rsa"),
   sh("show clock  |  show ntp status", "A", "Uhrzeit / NTP-Sync", short: "sh clo | sh ntp sta"),
-  sh("show controllers <int>", "R", "Layer-1-Details (seriell)", short: "sh controllers"),
-  sh("show ppp multilink", "R", "PPP-Multilink-Status", short: "sh ppp multi"),
   sh("show ip ports all", "A", "Offene Ports", short: "sh ip ports all"),
   sh("show control-plane host open-ports", "A", "Offene Ports der Control Plane", short: "sh ctrl-plane host open-ports"),
 ))
