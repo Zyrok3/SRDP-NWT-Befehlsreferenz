@@ -24,7 +24,7 @@
 // ---------- Bausteine ----------
 // Zeile: (Befehl, Gerät, Modus (wird nicht angezeigt), Beschreibung, Kürzel)
 // In der Nur-Befehle-Version (4 Seiten) entfallen diese Tabellen (am wenigsten wichtig)
-#let nb-weg = ("Debug", "Nachbarn / SSH / Zeit / Sicherheit", "IPv6", "Syslog erweitert", "Allgemein / Interfaces / VLAN / STP", "Key-Chain", "RIP-Authentication")
+#let nb-weg = ()
 #let tbl(title, rows) = if nur-befehle and nb-weg.contains(title) { [] } else { block(breakable: false, above: 1em, below: 0em, width: 100%, table(
   columns: if nur-befehle { (1fr,) } else { (3fr, 2.6fr) },
   inset: (x: 3pt, y: 2.7pt),
@@ -72,14 +72,6 @@
 
 // =====================================================================
 = Switching / Layer 2
-
-#tbl("Layer-3-Switch / Ports", (
-  c("ip routing", "Routing auf dem Switch ein"),
-  c("no switchport", "Port wird Routed Port"),
-  c("interface range <int>-<nr>, <int>-<nr>", "Mehrere Ports auswählen"),
-  c("shutdown", "Ungenutzte Ports deaktivieren"),
-  c("no shutdown", "Interface aktivieren"),
-))
 
 #tbl("VTP", (
   ("vtp version <ver>", "S", "CONF", "VTP-Version, aktiviert VTP", "vtp ver"),
@@ -133,16 +125,6 @@
   ("switchport port-security aging time <min>", "S", "IF", "MACs nach Zeit entfernen", "sw po sec ag ti"),
   ("switchport port-security aging type absolute|inactivity", "S", "IF", "Art des Alterns", "sw po sec ag ty"),
   ("errdisable recovery cause psecure-violation", "S", "CONF", "Port nach Verstoß automatisch aktivieren", "err r c psecure"),
-))
-
-#tbl("AAA-Login / SSH-Absicherung", (
-  c("aaa authentication login <liste> local", "Login-Liste mit lokalen Usern"),
-  c("login authentication <liste>", "Liste an Line binden"),
-  c("access-class <acl> in", "Nur diese Quellen auf die VTYs"),
-  c("ip ssh time-out <sek>", "SSH-Login-Zeitlimit"),
-  c("ip ssh authentication-retries <nr>", "Max. SSH-Loginversuche"),
-  c("ip http server | ip http secure-server", "HTTP / HTTPS-Server"),
-  c("login block-for <sek> attempts <n> within <sek>", "Login sperren"),
 ))
 
 #tbl("DHCP Snooping / ARP Inspection", (
@@ -611,23 +593,6 @@
 // =====================================================================
 = Betrieb
 
-#tbl("Syslog / Debug / Uhrzeit / Nachbarn", (
-  ("logging <ip>", "A", "CONF", "Syslog-Server (UDP 514)", "log"),
-  ("logging trap <0-7|name>", "A", "CONF", "Level bis zu dem gesendet wird", "logging trap"),
-  ("service timestamps log datetime msec", "A", "CONF", "Zeitstempel in Logs", "serv time l dat ms"),
-  ("debug <protokoll>", "A", "PRIV", "Debug ein", "debug"),
-  ("undebug all | no debug <protokoll>", "A", "PRIV", "Debug aus", "un all"),
-  ("terminal monitor", "A", "PRIV", "Logs im Terminal anzeigen", "terminal monitor"),
-  ("clock set <hh:mm:ss> <tag> <monat> <jahr>", "A", "PRIV", "Uhrzeit manuell", "cl se"),
-  ("clock timezone <name> <offset>", "A", "CONF", "Zeitzone", "cl ti"),
-  ("clock summer-time <name> recurring", "A", "CONF", "Automatisch Sommerzeit", "cl su"),
-  ("ntp server <ip>", "A", "CONF", "NTP-Server", "ntp se"),
-  ("ntp update-calendar", "A", "CONF", "Hardware-Uhr mit NTP abgleichen", "ntp up"),
-  ("cdp run  |  cdp enable", "A", "CONF/IF", "CDP global / am Interface", "cdp ru | en"),
-  ("lldp run  |  lldp transmit  |  lldp receive", "A", "CONF/IF", "LLDP global / senden / empfangen", "lldp ru | tr | re"),
-  ("boot system flash:/<datei>", "A", "CONF", "IOS-Image für Start", "boot sys"),
-))
-
 #tbl("Syslog erweitert", (
   c("logging on", "Logging ein"),
   c("logging buffered [<größe>] [<lvl>]", "Log im RAM"),
@@ -671,13 +636,6 @@
 // =====================================================================
 = Show-Befehle
 
-#tbl("Allgemein / Interfaces / VLAN / STP", (
-  sh("show interfaces [<int>]", "A", "Details zu Interfaces", short: "sh int"),
-  sh("show interface status", "S", "Kurzübersicht aller Ports", short: "sh int sta"),
-  sh("show spanning-tree [vlan <vlan>|summary]", "S", "STP-Status", short: "sh span"),
-  sh("show vtp status", "S", "VTP-Status", short: "sh vtp sta"),
-))
-
 #tbl("EtherChannel / Port-Security / SPAN / Snooping", (
   sh("show etherchannel summary", "S", "Bündel, Mitglieder, Protokoll", short: "sh eth sum"),
   sh("show etherchannel port-channel", "S", "Port-Channel-Details", short: "sh eth po"),
@@ -704,16 +662,6 @@
   sh("show ipv6 neighbors", "R", "NDP-Nachbarn", short: "sh ipv6 nei"),
   sh("show ipv6 dhcp pool|binding", "R", "DHCPv6-Pools / Leases", short: "sh ipv6 dhcp"),
   sh("show sdm prefer", "S", "Aktives SDM-Template", short: "sh sdm pref"),
-))
-
-#tbl("Nachbarn / SSH / Zeit / Sicherheit", (
-  sh("show cdp|lldp neighbors [detail]", "A", "Direkte Nachbarn", short: "sh cdp nei det"),
-  sh("show cdp|lldp [traffic|entry <gerät>]", "A", "Status, Statistik, Nachbar", short: "sh cdp"),
-  sh("show ip ssh", "A", "SSH-Status und Version", short: "sh ip ssh"),
-  sh("show crypto key mypubkey rsa", "A", "Öffentlicher RSA-Schlüssel", short: "sh cry key mypub rsa"),
-  sh("show clock  |  show ntp status", "A", "Uhrzeit / NTP-Sync", short: "sh clo | sh ntp sta"),
-  sh("show ip ports all", "A", "Offene Ports", short: "sh ip ports all"),
-  sh("show control-plane host open-ports", "A", "Offene Ports der Control Plane", short: "sh ctrl-plane host open-ports"),
 ))
 
 // =====================================================================
@@ -766,6 +714,58 @@
     ("switchport mode dynamic auto|desirable", "S", "IF", "DTP: auto wartet, desirable fragt", "sw mo dy au|de"),
     ("interface <int>.<sub>", "R", "CONF", "Subinterface (Router-on-a-Stick)", "int <int>.<sub>"),
     ("encapsulation dot1q <vlan> [native]", "R", "IF", "VLAN des Subinterfaces", "enc do <vl>"),
+  ))
+
+  #tbl("Layer-3-Switch / Ports", (
+    c("ip routing", "Routing auf dem Switch ein"),
+    c("no switchport", "Port wird Routed Port"),
+    c("interface range <int>-<nr>, <int>-<nr>", "Mehrere Ports auswählen"),
+    c("shutdown", "Ungenutzte Ports deaktivieren"),
+    c("no shutdown", "Interface aktivieren"),
+  ))
+
+  #tbl("AAA-Login / SSH-Absicherung", (
+    c("aaa authentication login <liste> local", "Login-Liste mit lokalen Usern"),
+    c("login authentication <liste>", "Liste an Line binden"),
+    c("access-class <acl> in", "Nur diese Quellen auf die VTYs"),
+    c("ip ssh time-out <sek>", "SSH-Login-Zeitlimit"),
+    c("ip ssh authentication-retries <nr>", "Max. SSH-Loginversuche"),
+    c("ip http server | ip http secure-server", "HTTP / HTTPS-Server"),
+    c("login block-for <sek> attempts <n> within <sek>", "Login sperren"),
+  ))
+
+  #tbl("Syslog / Debug / Uhrzeit / Nachbarn", (
+    ("logging <ip>", "A", "CONF", "Syslog-Server (UDP 514)", "log"),
+    ("logging trap <0-7|name>", "A", "CONF", "Level bis zu dem gesendet wird", "logging trap"),
+    ("service timestamps log datetime msec", "A", "CONF", "Zeitstempel in Logs", "serv time l dat ms"),
+    ("debug <protokoll>", "A", "PRIV", "Debug ein", "debug"),
+    ("undebug all | no debug <protokoll>", "A", "PRIV", "Debug aus", "un all"),
+    ("terminal monitor", "A", "PRIV", "Logs im Terminal anzeigen", "terminal monitor"),
+    ("clock set <hh:mm:ss> <tag> <monat> <jahr>", "A", "PRIV", "Uhrzeit manuell", "cl se"),
+    ("clock timezone <name> <offset>", "A", "CONF", "Zeitzone", "cl ti"),
+    ("clock summer-time <name> recurring", "A", "CONF", "Automatisch Sommerzeit", "cl su"),
+    ("ntp server <ip>", "A", "CONF", "NTP-Server", "ntp se"),
+    ("ntp update-calendar", "A", "CONF", "Hardware-Uhr mit NTP abgleichen", "ntp up"),
+    ("cdp run  |  cdp enable", "A", "CONF/IF", "CDP global / am Interface", "cdp ru | en"),
+    ("lldp run  |  lldp transmit  |  lldp receive", "A", "CONF/IF", "LLDP global / senden / empfangen", "lldp ru | tr | re"),
+    ("boot system flash:/<datei>", "A", "CONF", "IOS-Image für Start", "boot sys"),
+  ))
+
+  #tbl("Allgemein / Interfaces / VLAN / STP", (
+    sh("show interfaces [<int>]", "A", "Details zu Interfaces", short: "sh int"),
+    sh("show interface status", "S", "Kurzübersicht aller Ports", short: "sh int sta"),
+    sh("show spanning-tree [vlan <vlan>|summary]", "S", "STP-Status", short: "sh span"),
+    sh("show vtp status", "S", "VTP-Status", short: "sh vtp sta"),
+  ))
+
+  #tbl("Nachbarn / SSH / Zeit / Sicherheit", (
+    sh("show cdp|lldp neighbors [detail]", "A", "Direkte Nachbarn", short: "sh cdp nei det"),
+    sh("show cdp|lldp [traffic|entry <gerät>]", "A", "Status, Statistik, Nachbar", short: "sh cdp"),
+    sh("show ip ssh", "A", "SSH-Status und Version", short: "sh ip ssh"),
+    sh("show crypto key mypubkey rsa", "A", "Öffentlicher RSA-Schlüssel", short: "sh cry key mypub rsa"),
+    sh("show clock  |  show ntp status", "A", "Uhrzeit / NTP-Sync", short: "sh clo | sh ntp sta"),
+    sh("show ip ports all", "A", "Offene Ports", short: "sh ip ports all"),
+    sh("show control-plane host open-ports", "A", "Offene Ports der Control Plane", short: "sh ctrl-plane host open-ports"),
   ))
 
   #tbl("SSH / Telnet / SCP", (
