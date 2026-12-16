@@ -13,7 +13,7 @@
   margin: (x: 0.8cm, top: 0.8cm, bottom: 1.2cm),
   footer-descent: 25%,
   footer: context align(right, text(size: 8pt)[
-    #text(weight: "bold")[Blatt #counter(page).display()]#text(fill: luma(130))[ von #counter(page).final().first()]
+    #text(weight: "bold")[#counter(page).display()/#counter(page).final().first()]
   ]),
 )
 #set text(font: ("Arial", "Liberation Sans"), size: 6.9pt, lang: "de")
