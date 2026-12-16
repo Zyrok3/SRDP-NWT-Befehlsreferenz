@@ -1,11 +1,11 @@
 // Befehlstabelle (hochkant, Tabellenstil, kurze Beschreibungen)
 // Bauen:            typst compile befehlstabelle.typ Befehlstabelle.pdf
-// Ohne Basics:      typst compile --input basics=false befehlstabelle.typ Befehlstabelle.pdf
-// Basics stehen am Ende auf eigenen Seiten und lassen sich so weglassen oder nicht mitdrucken.
+// Mit Basics:       typst compile --input basics=true befehlstabelle.typ Befehlstabelle.pdf
+// Basics sind standardmäßig ausgeblendet und stehen (wenn eingeblendet) am Ende.
 
 #let stand = sys.inputs.at("stand", default: datetime.today().display("[day].[month].[year]"))
 #let nur-befehle = sys.inputs.at("nur-befehle", default: "false") == "true"
-#let mit-basics = sys.inputs.at("basics", default: "true") != "false"
+#let mit-basics = sys.inputs.at("basics", default: "false") == "true"
 
 #set document(title: [Befehlstabelle], author: "5AX")
 #set page(
@@ -579,7 +579,7 @@
 ))
 
 // =====================================================================
-// Basics (Grundlagen): am Ende, mit --input basics=false weglassen
+// Basics (Grundlagen): am Ende, nur mit --input basics=true
 #if mit-basics [
   #if nur-befehle { colbreak() } else { pagebreak() }
   #align(center)[#text(size: 13pt, weight: "bold")[Basics (Grundlagen)]]
