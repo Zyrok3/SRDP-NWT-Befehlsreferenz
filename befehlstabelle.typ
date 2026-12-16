@@ -27,9 +27,9 @@
 // In der Nur-Befehle-Version (4 Seiten) entfallen diese Tabellen (am wenigsten wichtig)
 #let nb-weg = ()
 // Minimal-Version: diese Tabellen entfallen
-#let min-weg = ("DHCP", "DHCP Snooping / ARP Inspection", "ACL", "ACE-Syntax (extended)", "Port-Aliase", "Protokolle in ACLs", "CBAC", "Dynamische ACL (Lock-and-Key)", "VTP", "STP", "STP-Security / MST", "HSRP", "Statische Routen", "RIP", "RIP-Authentication", "Key-Chain", "OSPF", "OSPF erweitert / Authentication", "EIGRP", "NAT / PAT", "Routing / HSRP / NAT / DHCP / ACL")
+#let min-weg = ("DHCP", "DHCP Snooping / ARP Inspection", "ACL", "ACE-Syntax (extended)", "Port-Aliase", "Protokolle in ACLs", "CBAC", "Dynamische ACL (Lock-and-Key)", "VTP", "STP", "STP-Security / MST", "HSRP", "Statische Routen", "RIP", "RIP-Authentication", "Key-Chain", "OSPF", "OSPF erweitert / Authentication", "EIGRP", "NAT / PAT", "Routing / HSRP / NAT / DHCP / ACL", "EtherChannel", "BGP")
 // Minimal-Version: Show-Befehle zu entfallenen Themen
-#let min-show = ("show ip eigrp", "show ip rip", "show ip ospf", "show standby", "show ip nat", "show ip dhcp", "show access-lists", "show spanning-tree", "show vtp", "show ip route static")
+#let min-show = ("show ip eigrp", "show ip rip", "show ip ospf", "show standby", "show ip nat", "show ip dhcp", "show access-lists", "show spanning-tree", "show vtp", "show ip route static", "show etherchannel", "show interfaces etherchannel")
 #let weg(title) = (nur-befehle and nb-weg.contains(title)) or (minimal and min-weg.contains(title))
 #let tbl(title, rows) = if weg(title) { [] } else { block(breakable: false, above: 1em, below: 0em, width: 100%, table(
   columns: if nur-befehle { (1fr,) } else { (3fr, 2.6fr) },
@@ -290,18 +290,6 @@
   c("neighbor <ip> maximum-prefix <n> [<schwelle-%>] [warning-only]", "Prefix-Limit"),
   c("address-family ipv4", "IPv4-Address-Family"),
   c("network <netz> mask <snm> / neighbor <ip> activate", "In der AF: Netz / Nachbar"),
-))
-
-#tbl2("BGP Best-Path-Reihenfolge", ([Nr], [Attribut], [Gewinnt / Richtung]), (0.5fr, 2fr, 3fr), (
-  ([1], [Weight], [höher, nur lokal / IN]),
-  ([2], [Local-Pref], [höher, ganzes AS / IN]),
-  ([3], [lokal erzeugt], [network/aggregate]),
-  ([4], [AS-Path], [kürzer / OUT (prepend)]),
-  ([5], [Origin], [i vor e vor ?]),
-  ([6], [MED], [niedriger / OUT]),
-  ([7], [eBGP vor iBGP], [–]),
-  ([8], [IGP-Metrik zum NH], [niedriger]),
-  ([9], [Router-ID], [niedriger]),
 ))
 
 #tbl("BGP Attribute / Filter", (
