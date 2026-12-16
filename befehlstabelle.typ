@@ -71,24 +71,6 @@
 // =====================================================================
 = Switching / Layer 2
 
-#tbl("VLAN / Trunk / DTP", (
-  ("vlan <nr>", "S", "CONF", "VLAN erstellen", "vl"),
-  ("name <name>", "S", "VLAN", "VLAN benennen", "name"),
-  ("interface vlan <nr>", "S", "CONF", "SVI öffnen", "int vl"),
-  ("ip address <ip> <snm>", "S", "IF", "IP auf SVI", "ip add"),
-  ("ip default-gateway <ip>", "S", "CONF", "Gateway des Switches", "ip default-gateway"),
-  ("switchport mode access", "S", "IF", "Access-Port", "sw mo ac"),
-  ("switchport access vlan <vlan>", "S", "IF", "Access-Port einem VLAN zuweisen", "sw ac vl"),
-  ("switchport trunk encapsulation dot1q", "S", "IF", "Trunk-Encapsulation 802.1Q", "sw tr enc dot"),
-  ("switchport mode trunk", "S", "IF", "Trunk-Port", "sw mo tr"),
-  ("switchport trunk allowed vlan <add|remove|none> <nr>", "S", "IF", "Erlaubte VLANs (erst none)", "sw tr al vl"),
-  ("switchport trunk native vlan <vlan>", "S", "IF", "Native VLAN (untagged)", "sw tr na vl"),
-  ("switchport nonegotiate", "S", "IF", "DTP aus", "sw non"),
-  ("switchport mode dynamic auto|desirable", "S", "IF", "DTP: auto wartet, desirable fragt", "sw mo dy au|de"),
-  ("interface <int>.<sub>", "R", "CONF", "Subinterface (Router-on-a-Stick)", "int <int>.<sub>"),
-  ("encapsulation dot1q <vlan> [native]", "R", "IF", "VLAN des Subinterfaces", "enc do <vl>"),
-))
-
 #tbl("Layer-3-Switch / Ports", (
   c("ip routing", "Routing auf dem Switch ein"),
   c("no switchport", "Port wird Routed Port"),
@@ -690,9 +672,6 @@
 #tbl("Allgemein / Interfaces / VLAN / STP", (
   sh("show interfaces [<int>]", "A", "Details zu Interfaces", short: "sh int"),
   sh("show interface status", "S", "Kurzübersicht aller Ports", short: "sh int sta"),
-  sh("show interfaces trunk", "S", "Trunk-Ports, erlaubte VLANs", short: "sh int tr"),
-  sh("show vlan brief", "S", "VLANs und Ports", short: "sh vlan br"),
-  sh("show interface vlan <vlan>", "S", "SVI-Status", short: "sh int vlan"),
   sh("show spanning-tree [vlan <vlan>|summary]", "S", "STP-Status", short: "sh span"),
   sh("show vtp status", "S", "VTP-Status", short: "sh vtp sta"),
 ))
@@ -769,6 +748,24 @@
     ("reload", "A", "PRIV", "Neustart", "rel"),
   ))
 
+  #tbl("VLAN / Trunk / DTP", (
+    ("vlan <nr>", "S", "CONF", "VLAN erstellen", "vl"),
+    ("name <name>", "S", "VLAN", "VLAN benennen", "name"),
+    ("interface vlan <nr>", "S", "CONF", "SVI öffnen", "int vl"),
+    ("ip address <ip> <snm>", "S", "IF", "IP auf SVI", "ip add"),
+    ("ip default-gateway <ip>", "S", "CONF", "Gateway des Switches", "ip default-gateway"),
+    ("switchport mode access", "S", "IF", "Access-Port", "sw mo ac"),
+    ("switchport access vlan <vlan>", "S", "IF", "Access-Port einem VLAN zuweisen", "sw ac vl"),
+    ("switchport trunk encapsulation dot1q", "S", "IF", "Trunk-Encapsulation 802.1Q", "sw tr enc dot"),
+    ("switchport mode trunk", "S", "IF", "Trunk-Port", "sw mo tr"),
+    ("switchport trunk allowed vlan <add|remove|none> <nr>", "S", "IF", "Erlaubte VLANs (erst none)", "sw tr al vl"),
+    ("switchport trunk native vlan <vlan>", "S", "IF", "Native VLAN (untagged)", "sw tr na vl"),
+    ("switchport nonegotiate", "S", "IF", "DTP aus", "sw non"),
+    ("switchport mode dynamic auto|desirable", "S", "IF", "DTP: auto wartet, desirable fragt", "sw mo dy au|de"),
+    ("interface <int>.<sub>", "R", "CONF", "Subinterface (Router-on-a-Stick)", "int <int>.<sub>"),
+    ("encapsulation dot1q <vlan> [native]", "R", "IF", "VLAN des Subinterfaces", "enc do <vl>"),
+  ))
+
   #tbl("SSH / Telnet / SCP", (
     ("ip domain-name <domain>", "A", "CONF", "Domain (nötig für RSA-Key)", "ip domain-name"),
     ("crypto key generate rsa modulus <1024|2048>", "A", "CONF", "RSA-Schlüssel erzeugen", "crypto key gen rsa mod"),
@@ -800,5 +797,8 @@
     sh("show version", "A", "IOS, Hardware, Uptime", short: "sh ver"),
     sh("show flash", "A", "Dateien im Flash", short: "sh fla"),
     sh("show ip interface brief", "A", "Interfaces mit IP und Status", short: "sh ip int br"),
+    sh("show interfaces trunk", "S", "Trunk-Ports, erlaubte VLANs", short: "sh int tr"),
+    sh("show vlan brief", "S", "VLANs und Ports", short: "sh vlan br"),
+    sh("show interface vlan <vlan>", "S", "SVI-Status", short: "sh int vlan"),
   ))
 ]
