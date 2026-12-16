@@ -93,6 +93,7 @@
   ("spanning-tree portfast", "S", "IF", "Sofort Forwarding, nur Endgeräte", "span tr portf"),
   ("spanning-tree bpduguard enable", "S", "IF", "BPDU empfangen → err-disabled", "span tr bp en"),
   ("spanning-tree portfast bpduguard default", "S", "CONF", "BPDU-Guard auf allen Portfast-Ports", "span tr p b d"),
+  ("errdisable recovery cause <grund>", "S", "CONF", "Auto-Recovery für beliebigen Grund (z. B. psecure-violation)", "err r c"),
   ("errdisable recovery cause bpduguard|all", "S", "CONF", "Port nach Fehler automatisch aktivieren", "err r c b|all"),
   ("errdisable recovery interval <sek>", "S", "CONF", "Wartezeit (30–86400 s, Std 300)", "err r i"),
 ))
