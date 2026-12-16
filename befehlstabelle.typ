@@ -74,7 +74,7 @@
 
 // ---------- Titel ----------
 #show: it => if nur-befehle { columns(2, gutter: 0.6cm, it) } else { it }
-#align(center)[#text(size: 15pt, weight: "bold")[Befehlsreferenz#if minimal [ minimal]]]
+#align(center)[#text(size: 15pt, weight: "bold")[Befehlsreferenz]]
 
 // =====================================================================
 = Switching / Layer 2
