@@ -563,29 +563,6 @@
   sh("show control-plane host open-ports", "A", "Offene Ports der Control Plane", short: "sh ctrl-plane host open-ports"),
 ))
 
-// =====================================================================
-= Standards
-
-#tbl2("IEEE-Standards", ([Standard], [Name], [Kurz]), (1.3fr, 2.2fr, 5fr), (
-  ([802.1D], [STP], [Schleifen verhindern (Port-Kosten 10G: 2, 1G: 4, 100M: 19, 10M: 100)]),
-  ([802.1w], [RSTP], [Schnelles STP (Kosten 10G: 2 000, 1G: 20 000, 100M: 200 000, 10M: 2 000 000)]),
-  ([802.1s], [MSTP], [Mehrere Spanning Trees, in 802.1Q integriert]),
-  ([802.1Q], [VLAN-Tagging], [VLANs über Trunk]),
-  ([802.1X], [Port-Based NAC], [Authentifizierung vor Netzzugang (RADIUS)]),
-  ([802.1AB], [LLDP], [Geräteerkennung, offen (CDP-Alternative)]),
-  ([802.2], [LLC], [Data-Link-Teilschicht zu Layer 3]),
-  ([802.3], [Ethernet], [10 Mbit/s]),
-  ([802.3u], [Fast Ethernet], [100 Mbit/s]),
-  ([802.3ab], [Gigabit (Kupfer)], [1000BASE-T]),
-  ([802.3z], [Gigabit (Glasfaser)], [1000BASE-X]),
-  ([802.3ae], [10-Gigabit], [10 Gbit/s über Glasfaser]),
-  ([802.3af], [PoE], [bis 15,4 W]),
-  ([802.3at], [PoE+], [bis 25,5 W]),
-  ([802.11], [WLAN], [a/b/g/n/ac/ax, 2,4 und 5 GHz]),
-  ([802.15], [WPAN], [Bluetooth u. Ä.]),
-  ([802.16], [WiMAX], [Breitband über Funk]),
-))
-
 #tbl2("Protokolle in ACLs", ([Protokoll], [Port / Protokoll], [Multicast]), (1.2fr, 2fr, 2.4fr), (
   ([OSPF], [ospf], [224.0.0.5 (alle Router), 224.0.0.6 (DR/BDR)]),
   ([EIGRP], [eigrp], [224.0.0.10]),
