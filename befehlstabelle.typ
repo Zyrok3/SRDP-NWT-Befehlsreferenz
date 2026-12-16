@@ -5,7 +5,8 @@
 
 #let stand = sys.inputs.at("stand", default: datetime.today().display("[day].[month].[year]"))
 #let minimal = sys.inputs.at("minimal", default: "false") == "true"
-#let nur-befehle = sys.inputs.at("nur-befehle", default: "false") == "true"
+// Minimal-Version: ohne Beschreibungen, also gleiches Layout wie Nur-Befehle
+#let nur-befehle = sys.inputs.at("nur-befehle", default: "false") == "true" or minimal
 #let mit-basics = sys.inputs.at("basics", default: "false") == "true"
 
 #set document(title: [Befehlstabelle], author: "5AX")
