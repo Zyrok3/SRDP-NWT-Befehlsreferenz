@@ -18,17 +18,6 @@
 )
 
 #table(
-  theader[Priority / Netzwerktyp (am Interface)],
-  [`ip ospf priority <0-255>`], [],
-  [`! 0 = nie DR (DMVPN-Spokes Phase 2)`], [],
-  [`ip ospf network broadcast|point-to-point|point-to-multipoint`], [],
-  [`ip ospf cost <N>`], [],
-  [`router ospf <ID>`], [],
-  [`  auto-cost reference-bandwidth <MBIT>`], [],
-  [`! reference-bandwidth auf allen Routern gleich`], [],
-)
-
-#table(
   theader[Authentication (am Interface)],
   [`ip ospf authentication message-digest`], [],
   [`ip ospf message-digest-key <ID> md5 <PW>`], [],

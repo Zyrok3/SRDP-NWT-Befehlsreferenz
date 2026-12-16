@@ -9,3 +9,11 @@ watch:
 # Format all typst sourcefiles
 format:
   typstyle format-all
+
+# Build pdf inkl. Basics-Seite
+build-basics:
+  typst compile --input basics=true ./main.typ SRDP_Befehlsreferenz_Basics.pdf
+
+# Build Befehlstabelle (hochkant)
+build-tabelle:
+  typst compile ./befehlstabelle.typ Befehlstabelle.pdf

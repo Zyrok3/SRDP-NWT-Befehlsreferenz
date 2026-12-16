@@ -17,9 +17,3 @@
   [`ip authentication key-chain eigrp <AS> <KEY-CHAIN>`], [],
 )
 
-#table(
-  theader[EIGRP über DMVPN (am Hub-Tunnel)],
-  [`no ip split-horizon eigrp <AS>`], [],
-  [`! nur Phase 2 (Spoke bleibt Next-Hop):`], [],
-  [`no ip next-hop-self eigrp <AS>`], [],
-)
