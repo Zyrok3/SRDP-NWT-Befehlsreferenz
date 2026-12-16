@@ -601,7 +601,6 @@
   c("logging source-interface <int>", "Quell-Interface"),
   c("logging origin-id string <name>|hostname", "Absender-Kennung"),
   c("deny ip any host <ip> log", "ACL-Treffer loggen (ACL)"),
-  c("module(load=\"imudp\")\ninput(type=\"imudp\" port=\"514\")", "Linux rsyslog.conf: UDP 514 empfangen"),
 ))
 
 #tbl("Show: EIGRP / RIP / BGP / MPLS / VPN / ZBF", (
