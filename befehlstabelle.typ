@@ -76,9 +76,25 @@
   ("name <name>", "S", "VLAN", "VLAN benennen", "name"),
   ("interface vlan <nr>", "S", "CONF", "SVI öffnen", "int vl"),
   ("ip address <ip> <snm>", "S", "IF", "IP auf SVI", "ip add"),
+  ("ip default-gateway <ip>", "S", "CONF", "Gateway des Switches", "ip default-gateway"),
+  ("switchport mode access", "S", "IF", "Access-Port", "sw mo ac"),
+  ("switchport access vlan <vlan>", "S", "IF", "Access-Port einem VLAN zuweisen", "sw ac vl"),
+  ("switchport trunk encapsulation dot1q", "S", "IF", "Trunk-Encapsulation 802.1Q", "sw tr enc dot"),
+  ("switchport mode trunk", "S", "IF", "Trunk-Port", "sw mo tr"),
+  ("switchport trunk allowed vlan <add|remove|none> <nr>", "S", "IF", "Erlaubte VLANs (erst none)", "sw tr al vl"),
+  ("switchport trunk native vlan <vlan>", "S", "IF", "Native VLAN (untagged)", "sw tr na vl"),
+  ("switchport nonegotiate", "S", "IF", "DTP aus", "sw non"),
   ("switchport mode dynamic auto|desirable", "S", "IF", "DTP: auto wartet, desirable fragt", "sw mo dy au|de"),
   ("interface <int>.<sub>", "R", "CONF", "Subinterface (Router-on-a-Stick)", "int <int>.<sub>"),
   ("encapsulation dot1q <vlan> [native]", "R", "IF", "VLAN des Subinterfaces", "enc do <vl>"),
+))
+
+#tbl("Layer-3-Switch / Ports", (
+  c("ip routing", "Routing auf dem Switch ein"),
+  c("no switchport", "Port wird Routed Port"),
+  c("interface range <int>-<nr>, <int>-<nr>", "Mehrere Ports auswählen"),
+  c("shutdown", "Ungenutzte Ports deaktivieren"),
+  c("no shutdown", "Interface aktivieren"),
 ))
 
 #tbl("VTP", (
@@ -122,6 +138,7 @@
   ("channel-group <nr> mode desirable|auto", "S", "IF", "PAgP (mind. ein desirable)", "ch g <nr> mo de|au"),
   ("channel-group <nr> mode on", "S", "IF", "Statisch, ohne Protokoll", "ch g <nr> mo on"),
   ("interface port-channel <nr>", "S", "CONF", "Port-Channel konfigurieren", "int po <nr>"),
+  c("switchport mode trunk", "Port-Channel als Trunk"),
 ))
 
 #tbl("Port-Security", (
@@ -132,6 +149,16 @@
   ("switchport port-security aging time <min>", "S", "IF", "MACs nach Zeit entfernen", "sw po sec ag ti"),
   ("switchport port-security aging type absolute|inactivity", "S", "IF", "Art des Alterns", "sw po sec ag ty"),
   ("errdisable recovery cause psecure-violation", "S", "CONF", "Port nach Verstoß automatisch aktivieren", "err r c psecure"),
+))
+
+#tbl("AAA-Login / SSH-Absicherung", (
+  c("aaa authentication login <liste> local", "Login-Liste mit lokalen Usern"),
+  c("login authentication <liste>", "Liste an Line binden"),
+  c("access-class <acl> in", "Nur diese Quellen auf die VTYs"),
+  c("ip ssh time-out <sek>", "SSH-Login-Zeitlimit"),
+  c("ip ssh authentication-retries <nr>", "Max. SSH-Loginversuche"),
+  c("ip http server | ip http secure-server", "HTTP / HTTPS-Server"),
+  c("login block-for <sek> attempts <n> within <sek>", "Login sperren"),
 ))
 
 #tbl("DHCP Snooping / ARP Inspection", (
@@ -190,6 +217,11 @@
 #tbl("Statische Routen", (
   ("ip route <netz> <snm> <next-hop|int|Null0> [<AD>]", "A", "CONF", "Statisch / Default (0.0.0.0) / Null / Floating (AD)", "ip ro"),
   ("ip route <netz> <snm> tunnel <nr>", "R", "CONF", "Route über Tunnel", "ip ro <ip> <snm> tu"),
+  c("ip route <ip> 255.255.255.255 <next-hop>", "Host-Route (Tunnel-/BGP-Peer)"),
+  c("ip route 0.0.0.0 0.0.0.0 <next-hop>", "Default-Route"),
+  c("ip route <netz> <snm> Null0", "Summary in Tabelle (für BGP network)"),
+  c("ip route <netz> <snm> <next-hop> <AD>", "Floating Static (AD > Hauptroute)"),
+  c("ip route <netz> <snm> <next-hop> track <nr>", "Route hängt am Track (IP SLA)"),
 ))
 
 #tbl("RIP", (
@@ -198,6 +230,8 @@
   ("no auto-summary", "R", "RTR", "Keine klassenbasierte Summary", "no a"),
   ("network <netz>", "R", "RTR", "Interfaces per Netz aktivieren", "net"),
   ("passive-interface <int>", "R", "RTR", "Keine Updates senden", "pa"),
+  c("default-information originate", "RIP: Default-Route weitergeben"),
+  c("redistribute <protokoll> metric <hops>", "RIP: Routen einspeisen"),
 ))
 
 #tbl("OSPF", (
@@ -227,6 +261,7 @@
   c("no passive-interface <int>", "Ausnahme bei passive-interface default"),
   c("redistribute connected|static|bgp <as> subnets", "Routen in OSPF einspeisen"),
   c("ip ospf <pid> area <area>", "OSPF direkt am Interface"),
+  c("ip ospf network broadcast|point-to-point|point-to-multipoint", "OSPF-Netzwerktyp"),
   c("ip ospf authentication message-digest", "MD5-Authentifizierung am Interface"),
   c("ip ospf message-digest-key <id> md5 <pw>", "MD5-Schlüssel"),
   c("area <area> authentication message-digest", "Authentifizierung für die ganze Area"),
@@ -243,6 +278,8 @@
   c("network <netz> <wildcard>", "Interfaces aktivieren"),
   c("passive-interface <int>", "Keine Hellos senden"),
   c("no auto-summary", "Keine klassenbasierte Summary"),
+  c("no ip split-horizon eigrp <as>", "DMVPN-Hub-Tunnel"),
+  c("no ip next-hop-self eigrp <as>", "DMVPN Phase 2 (Spoke bleibt Next-Hop)"),
   c("ip authentication mode eigrp <as> md5", "MD5 am Interface"),
   c("ip authentication key-chain eigrp <as> <name>", "Key-Chain am Interface"),
 ))
@@ -271,6 +308,50 @@
   c("neighbor <gruppe> peer-group", "Peer-Group anlegen"),
   c("neighbor <ip> peer-group <gruppe>", "Nachbar in Peer-Group"),
   c("neighbor <gruppe> remote-as|update-source|next-hop-self|route-map …", "Optionen für die Gruppe"),
+))
+
+#tbl("BGP Aggregation / Route Reflector / IPv4-AF", (
+  c("aggregate-address <netz> <snm> [summary-only]", "Aggregat (summary-only: keine Einzelnetze)"),
+  c("neighbor <ip> next-hop-self all", "Auch für reflektierte iBGP-Routen (RR)"),
+  c("bgp cluster-id <id>", "Redundante RRs: gleiche ID"),
+  c("neighbor <ip> maximum-prefix <n> [<schwelle-%>] [warning-only]", "Prefix-Limit"),
+  c("address-family ipv4", "IPv4-Address-Family"),
+  c("network <netz> mask <snm> / neighbor <ip> activate", "In der AF: Netz / Nachbar"),
+))
+
+#tbl2("BGP Best-Path-Reihenfolge", ([Nr], [Attribut], [Gewinnt / Richtung]), (0.5fr, 2fr, 3fr), (
+  ([1], [Weight], [höher, nur lokal / IN]),
+  ([2], [Local-Pref], [höher, ganzes AS / IN]),
+  ([3], [lokal erzeugt], [network/aggregate]),
+  ([4], [AS-Path], [kürzer / OUT (prepend)]),
+  ([5], [Origin], [i vor e vor ?]),
+  ([6], [MED], [niedriger / OUT]),
+  ([7], [eBGP vor iBGP], [–]),
+  ([8], [IGP-Metrik zum NH], [niedriger]),
+  ([9], [Router-ID], [niedriger]),
+))
+
+#tbl("BGP Attribute / Filter", (
+  c("clear ip bgp * soft", "Route-Maps neu einlesen"),
+  c("bgp default local-preference <wert>", "Local-Pref global"),
+  c("set as-path prepend <as> <as>", "AS-Path verlängern (OUT)"),
+  c("set weight <wert>", "Weight (Route-Map)"),
+  c("neighbor <ip> weight <wert>", "Weight pro Nachbar"),
+  c("bgp always-compare-med", "MED auch aus anderen AS (optional)"),
+  c("neighbor <ip> prefix-list <name> in|out", "Prefix-Filter"),
+  c("neighbor <ip> filter-list <as-path-list> in|out", "AS-Path-Filter"),
+  c("ip prefix-list <name> seq <nr> deny <netz>/<len>", "Prefix-List deny"),
+  c("ip as-path access-list <nr> permit|deny <regex>", "AS-Path-Liste (^$ eigene, _<as>_ im Pfad)"),
+  c("match as-path <nr>", "AS-Path matchen (Route-Map)"),
+  c("route-map <name> deny <seq> / match <bedingung>", "Blacklist (danach permit-Zeile)"),
+  c("neighbor <ip> soft-reconfiguration inbound", "Empfangene Routen speichern"),
+  c("clear ip bgp <ip> soft in|out", "Soft-Reset"),
+  c("maximum-paths <nr> | maximum-paths ibgp <nr>", "Multipath eBGP / iBGP"),
+  c("bgp bestpath as-path multipath-relax", "Multipath bei gleich langem AS-Path"),
+  c("bgp dampening <half-life> <reuse> <suppress> <max-suppress>", "Dampening (Std 15 750 2000 60)"),
+  c("auto-summary", "Klassenweise Summary (redistributete Netze)"),
+  c("set origin igp|incomplete", "Origin setzen (Route-Map)"),
+  c("redistribute connected|static|ospf <id> route-map <name>", "Redistribution mit Route-Map"),
 ))
 
 #tbl("BGP-IPv6", (
@@ -306,6 +387,9 @@
   ("ip nat pool <name> <start> <ende> netmask <snm>", "R", "CONF", "Adress-Pool", "ip nat pool"),
   ("ip nat inside source list <acl> pool <name> [overload]", "R", "CONF", "Dynamisches NAT (overload = PAT)", "ip n i s l"),
   ("ip nat inside source list <acl> interface <int> overload", "R", "CONF", "PAT über Interface-IP", "ip n i s l <acl> i <int> o"),
+  c("ip access-list extended NAT", "PAT-ACL anlegen"),
+  c("deny ip <lan> <wc> <remote-lan> <wc>", "VPN-Traffic nicht NATen"),
+  c("permit ip <lan> <wc> any", "Rest NATen"),
 ))
 
 #tbl("DHCP", (
@@ -316,6 +400,11 @@
   ("default-router <ip>", "R", "DHCP", "Gateway für Clients", "defa"),
   ("dns-server <ip>", "R", "DHCP", "DNS-Server für Clients", "dns"),
   c("ip helper-address <ip>", "DHCP-Relay am Client-Interface"),
+  c("host <ip> <mask>", "Fixe Lease für Client (Pool)"),
+  c("client-identifier <client-id>", "Client-ID (aus show ip dhcp binding)"),
+  c("domain-name <name>", "Domäne für Clients"),
+  c("ip address dhcp", "Router als DHCP-Client (IF)"),
+  c("no ip dhcp snooping information option", "Option 82 aus (Snooping)"),
 ))
 
 #tbl("IPv6 / DHCPv6 / SLAAC", (
@@ -327,6 +416,51 @@
   ("ipv6 nd managed-config-flag", "R", "IF", "M-Flag: Adresse per DHCPv6", "ipv6 nd ma"),
   ("ipv6 nd prefix <prefix> default no-autoconfig", "R", "IF", "Prefix im RA, kein SLAAC", "ipv6 nd pre def no-au"),
   ("ipv6 dhcp relay destination <ipv6> [<int>]", "R", "IF", "DHCPv6-Relay", "ipv6 dhcp relay dest"),
+))
+
+#tbl("IPsec-VTI (IKEv1)", (
+  c("crypto ipsec profile <prof>", "IPsec-Profil"),
+  c("set transform-set <name>", "Transform-Set im Profil"),
+  c("tunnel mode ipsec ipv4", "IPsec-VTI-Modus"),
+  c("tunnel protection ipsec profile <prof>", "Profil am Tunnel (keine Crypto-Map)"),
+))
+
+#tbl("DMVPN Hub", (
+  c("interface Tunnel0", "Hub-Tunnel"),
+  c("ip address <ip> <subnet>", "Tunnel-IP"),
+  c("no ip redirects", "Phase 1/2: keine Redirects"),
+  c("ip mtu 1400 | ip tcp adjust-mss 1360", "MTU / MSS anpassen"),
+  c("ip nhrp authentication <secret>", "NHRP-Passwort"),
+  c("ip nhrp map multicast dynamic", "Multicast an dynamische Spokes"),
+  c("ip nhrp network-id 1", "NHRP-Netz-ID"),
+  c("tunnel source <int>", "Tunnel-Quelle"),
+  c("tunnel mode gre multipoint", "mGRE"),
+))
+
+#tbl("DMVPN Spoke", (
+  c("ip nhrp map <hub-tunnel-ip> <hub-ip>", "Hub: Tunnel-IP → physische IP"),
+  c("ip nhrp map multicast <hub-ip>", "Multicast zum Hub"),
+  c("ip nhrp nhs <hub-tunnel-ip>", "Hub als NHS"),
+  c("ip nhrp network-id 1 | ip nhrp authentication <secret>", "Wie am Hub"),
+  c("tunnel source <int> / tunnel mode gre multipoint", "mGRE (Phase 2/3)"),
+  c("tunnel destination <hub-ip>", "Phase 1 statt mGRE"),
+))
+
+#tbl("DMVPN Phase 2 / 3", (
+  c("ip ospf network broadcast + ip ospf priority 255", "Phase 2 Hub"),
+  c("ip ospf network broadcast + ip ospf priority 0", "Phase 2 Spoke"),
+  c("ip nhrp redirect", "Phase 3 Hub"),
+  c("ip nhrp shortcut", "Phase 3 Spoke"),
+  c("ip ospf network point-to-multipoint", "Phase 3 alle"),
+  c("no tunnel destination", "Wechsel P1 → P2 (erst entfernen)"),
+  c("clear ip nhrp", "NHRP-Cache löschen"),
+))
+
+#tbl("DMVPN mit IPsec", (
+  c("crypto ipsec transform-set <ts> <enc> <hash>", "Transform-Set"),
+  c("mode transport", "Transport-Modus"),
+  c("crypto ipsec profile <prof> / set transform-set <ts>", "IPsec-Profil"),
+  c("tunnel protection ipsec profile <prof>", "Am Tunnel0 (Hub + Spokes)"),
 ))
 
 #tbl("IKEv2 / FlexVPN Site-to-Site", (
@@ -395,6 +529,8 @@
   ("permit|deny [<seq>] <protokoll> <quelle> <ziel>", "R", "ACL", "Regel, Seq in 10er-Schritten", "permit|deny"),
   ("ip access-group <name|nr> in|out", "R", "IF", "ACL ans Interface", "ip acc-g"),
   ("access-class <name|nr> in|out", "R", "LINE", "ACL auf VTY (Zugriff aufs Gerät)", "access-class"),
+  c("permit|deny host <ip> [log]", "Einzelnes Gerät, optional loggen"),
+  c("no ip access-list extended <name>", "Vor Neu-Einfügen löschen"),
 ))
 
 #tbl2("ACE-Syntax (extended)", ([Teil], [Format]), (1.2fr, 5fr), only: 1, (
@@ -424,6 +560,14 @@
   ([IKEv2], [udp 500 / 4500], [–]),
   ([GRE], [gre], [–]),
   ([BGP], [tcp 179], [–]),
+))
+
+#tbl("Reflexive / Zeitgesteuerte ACL", (
+  c("permit tcp|udp|icmp any any reflect <refl>", "Reflexive ACL (OUT-ACL)"),
+  c("evaluate <refl>", "Rückverkehr zulassen (IN-ACL)"),
+  c("time-range <name>", "Zeitbereich"),
+  c("periodic weekdays 08:00 to 17:00", "Zeitraum (time-range)"),
+  c("permit tcp any any eq <port> time-range <name>", "Regel mit Zeitbereich (ACL)"),
 ))
 
 #tbl("CBAC", (
@@ -461,6 +605,12 @@
   ("set transform-set <name>", "R", "CM", "Transform-Set zuweisen", "set trans"),
   ("match address <acl>", "R", "CM", "Interessanter Traffic (ACL)", "match addr"),
   ("crypto map <name>", "R", "IF", "Crypto-Map ans Interface", "crypto map"),
+  ("lifetime <sek>", "R", "ISA", "Phase-1-Lebensdauer", ""),
+  ("authentication pre-share", "R", "ISA", "Authentifizierung per PSK", ""),
+  ("set pfs group14", "R", "CM", "Perfect Forward Secrecy", ""),
+  ("set security-association lifetime seconds <sek>", "R", "CM", "Phase-2-Lebensdauer", ""),
+  ("set ikev2-profile <prof>", "R", "CM", "IKEv2-Profil (nur bei IKEv2-Crypto-Map)", ""),
+  ("crypto ipsec security-association idle-time <sek>", "R", "CONF", "SA-Idle-Timeout (4 h = 14400)", ""),
 ))
 
 // =====================================================================
@@ -519,11 +669,18 @@
   sh("show zone security  |  show zone-pair security", "R", "ZBF-Zonen / Zone-Pairs"),
   sh("show policy-map type inspect zone-pair sessions", "R", "Aktive ZBF-Sessions"),
   sh("show track", "R", "Track-Objekte"),
+  sh("show dmvpn [detail]", "R", "DMVPN-Status"),
+  sh("show ip nhrp", "R", "NHRP-Cache"),
+  sh("show ip route next-hop-override", "R", "Routen mit Next-Hop-Override"),
+  sh("show ip bgp dampening dampened-paths", "R", "Gedämpfte Routen"),
+  sh("show ip route static", "R", "Statische Routen"),
+  sh("show run | section <text>", "A", "Config-Abschnitt anzeigen"),
 ))
 
 #tbl("Debug", (
   sh("debug ip dhcp server packet", "R", "DHCP-Server debuggen"),
   sh("debug crypto ikev2", "R", "IKEv2 debuggen"),
+  sh("debug nhrp", "R", "NHRP debuggen"),
   sh("undebug all", "A", "Alle Debugs aus"),
 ))
 
