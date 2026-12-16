@@ -23,22 +23,25 @@
 // ---------- Bausteine ----------
 // Zeile: (Befehl, Gerät, Modus (wird nicht angezeigt), Beschreibung, Kürzel)
 #let tbl(title, rows) = block(breakable: false, above: 1em, below: 0em, width: 100%, table(
-  columns: (2.9fr, 0.8cm, 2.6fr, 1.7fr),
+  columns: (3fr, 2.6fr),
   inset: (x: 3pt, y: 2.7pt),
   stroke: none,
   align: left + horizon,
   fill: (_, y) => if y >= 2 and calc.even(y) { luma(240) } else { none },
   table.header(
-    table.cell(colspan: 4, inset: (x: 3pt, y: 3pt), text(weight: "bold", size: 8pt, title)),
+    table.cell(colspan: 2, inset: (x: 3pt, y: 3pt), text(weight: "bold", size: 8pt, title)),
     table.hline(stroke: 1.2pt + black),
-    ..([Befehl], [Gerät], [Beschreibung], [Kürzel]).map(c => text(weight: "bold", size: 0.9em, fill: luma(90), c)),
+    ..([Befehl], [Beschreibung]).map(c => text(weight: "bold", size: 0.9em, fill: luma(90), c)),
     table.hline(stroke: 0.4pt + luma(120)),
   ),
-  ..rows.map(r => (raw(r.at(0)), r.at(1), r.at(3), if r.at(4) == "" { [] } else { raw(r.at(4)) })).flatten(),
+  ..rows.map(r => (raw(r.at(0)), r.at(3))).flatten(),
 ))
 
 // Show-/Debug-Befehle: immer Privileged
 #let sh(cmd, dev, desc, short: "") = (cmd, dev, "PRIV", desc, short)
+
+// Kurzform für Zeilen ohne Gerät/Modus kommt hier nur noch Befehl + Beschreibung
+#let c(cmd, desc) = (cmd, "", "", desc, "")
 
 // Einfache Tabelle mit eigenen Spalten
 #let tbl2(title, heads, cols, rows) = block(breakable: false, above: 1em, below: 0em, width: 100%, table(
@@ -57,15 +60,7 @@
 ))
 
 // ---------- Titel ----------
-#align(center)[
-  #text(size: 15pt, weight: "bold")[Befehlstabelle] \
-  #text(size: 7.5pt)[für die PLF und SRDP in Netzwerktechnik (NWT) · Stand #stand]
-]
-
-#v(2pt)
-#text(size: 6.6pt)[
-  *Gerät:* S = Switch, R = Router, A = beide. *Kürzel:* verkürzte Eingabe.
-]
+#align(center)[#text(size: 15pt, weight: "bold")[Befehlsreferenz]]
 
 // =====================================================================
 = Switching / Layer 2
@@ -75,14 +70,6 @@
   ("name <name>", "S", "VLAN", "VLAN benennen", "name"),
   ("interface vlan <nr>", "S", "CONF", "SVI öffnen", "int vl"),
   ("ip address <ip> <snm>", "S", "IF", "IP auf SVI", "ip add"),
-  ("ip default-gateway <ip>", "S", "CONF", "Gateway des Switches", "ip default-gateway"),
-  ("switchport mode access", "S", "IF", "Access-Port", "sw mo ac"),
-  ("switchport access vlan <vlan>", "S", "IF", "Access-Port einem VLAN zuweisen", "sw ac vl"),
-  ("switchport trunk encapsulation dot1q", "S", "IF", "Trunk-Encapsulation 802.1Q", "sw tr enc dot"),
-  ("switchport mode trunk", "S", "IF", "Trunk-Port", "sw mo tr"),
-  ("switchport trunk allowed vlan <add|remove|none> <nr>", "S", "IF", "Erlaubte VLANs (erst none)", "sw tr al vl"),
-  ("switchport trunk native vlan <vlan>", "S", "IF", "Native VLAN (untagged)", "sw tr na vl"),
-  ("switchport nonegotiate", "S", "IF", "DTP aus", "sw non"),
   ("switchport mode dynamic auto|desirable", "S", "IF", "DTP: auto wartet, desirable fragt", "sw mo dy au|de"),
   ("interface <int>.<sub>", "R", "CONF", "Subinterface (Router-on-a-Stick)", "int <int>.<sub>"),
   ("encapsulation dot1q <vlan> [native]", "R", "IF", "VLAN des Subinterfaces", "enc do <vl>"),
@@ -93,6 +80,7 @@
   ("vtp mode server|client|transparent", "S", "CONF", "VTP-Modus", "vtp mo"),
   ("vtp domain <name>", "S", "CONF", "Domäne anlegen/beitreten", "vtp do"),
   ("vtp password <pw>", "S", "CONF", "Domänen-Passwort", "vtp pw"),
+  c("vtp primary vlan", "VTPv3: Gerät zum Primary machen (EXEC)"),
   ("delete vlan.dat", "S", "PRIV", "VLAN-Datenbank löschen", "del vlan.dat"),
 ))
 
@@ -109,6 +97,17 @@
   ("spanning-tree portfast bpduguard default", "S", "CONF", "BPDU-Guard auf allen Portfast-Ports", "span tr p b d"),
   ("errdisable recovery cause bpduguard|all", "S", "CONF", "Port nach Fehler automatisch aktivieren", "err r c b|all"),
   ("errdisable recovery interval <sek>", "S", "CONF", "Wartezeit (30–86400 s, Std 300)", "err r i"),
+))
+
+#tbl("STP-Security / MST", (
+  c("spanning-tree guard root", "Root Guard: Port Richtung Access-Switch"),
+  c("spanning-tree mode mst", "MST aktivieren"),
+  c("spanning-tree mst configuration", "MST-Konfiguration öffnen"),
+  c("name <name>", "MST-Name (auf allen Switches gleich)"),
+  c("revision <nr>", "MST-Revision"),
+  c("instance <id> vlan <liste>", "VLANs einer Instanz zuordnen"),
+  c("spanning-tree mst <id> root primary|secondary", "Root / Backup-Root der Instanz"),
+  c("spanning-tree mst <id> priority <nr>", "Priorität der Instanz"),
 ))
 
 #tbl("EtherChannel", (
@@ -218,6 +217,30 @@
   ("send-lifetime <start> infinite|<ende>|duration <sek>", "R", "KC", "Gültigkeit", "send-l"),
 ))
 
+#tbl("OSPF erweitert / Authentication", (
+  c("no passive-interface <int>", "Ausnahme bei passive-interface default"),
+  c("redistribute connected|static|bgp <as> subnets", "Routen in OSPF einspeisen"),
+  c("ip ospf <pid> area <area>", "OSPF direkt am Interface"),
+  c("ip ospf authentication message-digest", "MD5-Authentifizierung am Interface"),
+  c("ip ospf message-digest-key <id> md5 <pw>", "MD5-Schlüssel"),
+  c("area <area> authentication message-digest", "Authentifizierung für die ganze Area"),
+))
+
+#tbl("RIP-Authentication", (
+  c("ip rip authentication mode md5", "MD5 am Interface"),
+  c("ip rip authentication key-chain <name>", "Key-Chain verwenden"),
+))
+
+#tbl("EIGRP", (
+  c("router eigrp <as>", "EIGRP starten"),
+  c("eigrp router-id <id>", "Router-ID"),
+  c("network <netz> <wildcard>", "Interfaces aktivieren"),
+  c("passive-interface <int>", "Keine Hellos senden"),
+  c("no auto-summary", "Keine klassenbasierte Summary"),
+  c("ip authentication mode eigrp <as> md5", "MD5 am Interface"),
+  c("ip authentication key-chain eigrp <as> <name>", "Key-Chain am Interface"),
+))
+
 #tbl("BGP", (
   ("router bgp <as>", "R", "CONF", "BGP starten", "ro bgp"),
   ("bgp router-id <ip>", "R", "RTR", "Router-ID (meist Loopback)", "bgp ro"),
@@ -232,6 +255,40 @@
   ("set local-preference <wert>", "R", "RM", "Höher = bevorzugt im AS", "set lo"),
   ("set metric <wert>", "R", "RM", "MED für Nachbar-AS", "set me"),
   ("ip prefix-list <name> seq <nr> permit|deny <netz>/<len> [ge <n>] [le <n>]", "R", "CONF", "Prefix-List", "ip pre li"),
+))
+
+#tbl("BGP erweitert", (
+  c("bgp log-neighbor-changes", "Nachbaränderungen loggen"),
+  c("neighbor <ip> route-reflector-client", "Nachbar ist Route-Reflector-Client"),
+  c("neighbor <ip> default-originate", "Default-Route an Nachbar senden"),
+  c("neighbor <ip> password <pw>", "MD5-Passwort der Session"),
+  c("neighbor <gruppe> peer-group", "Peer-Group anlegen"),
+  c("neighbor <ip> peer-group <gruppe>", "Nachbar in Peer-Group"),
+  c("neighbor <gruppe> remote-as|update-source|next-hop-self|route-map …", "Optionen für die Gruppe"),
+))
+
+#tbl("BGP-IPv6", (
+  c("ipv6 unicast-routing", "IPv6-Routing ein"),
+  c("bgp router-id <ipv4-id>", "Router-ID von Hand (ohne IPv4)"),
+  c("neighbor <ipv6> remote-as <as>", "IPv6-Nachbar"),
+  c("no bgp default ipv4-unicast", "Neighbor nicht automatisch in IPv4"),
+  c("address-family ipv6", "IPv6-Address-Family"),
+  c("network <prefix>/<len>", "Netz ankündigen"),
+  c("neighbor <ipv6> activate", "Nachbar aktivieren"),
+  c("ipv6 address <prefix>/<len>|<prefix>/64 eui-64", "IPv6-Adresse am Interface"),
+  c("ipv6 prefix-list <name> seq <nr> permit <prefix>/<len> [ge <n>] [le <n>]", "IPv6-Prefix-List"),
+  c("match ipv6 address prefix-list <name>", "In Route-Map matchen"),
+))
+
+#tbl("BGP Communities / Confederation", (
+  c("ip bgp-community new-format", "Format AS:NN"),
+  c("set community <as:nn> [additive]", "Community setzen (Route-Map)"),
+  c("set community no-export|no-advertise|local-AS", "Reichweite begrenzen"),
+  c("ip community-list <nr> permit <as:nn>", "Community-List"),
+  c("match community <nr>", "Community matchen"),
+  c("neighbor <ip> send-community", "Community mitsenden"),
+  c("bgp confederation identifier <confed-as>", "Confederation-AS"),
+  c("bgp confederation peers <sub-as>", "Andere Sub-AS in der Confederation"),
 ))
 
 // =====================================================================
@@ -252,6 +309,7 @@
   ("network <ip> <snm>", "R", "DHCP", "Adressbereich", "net"),
   ("default-router <ip>", "R", "DHCP", "Gateway für Clients", "defa"),
   ("dns-server <ip>", "R", "DHCP", "DNS-Server für Clients", "dns"),
+  c("ip helper-address <ip>", "DHCP-Relay am Client-Interface"),
 ))
 
 #tbl("IPv6 / DHCPv6 / SLAAC", (
@@ -263,6 +321,63 @@
   ("ipv6 nd managed-config-flag", "R", "IF", "M-Flag: Adresse per DHCPv6", "ipv6 nd ma"),
   ("ipv6 nd prefix <prefix> default no-autoconfig", "R", "IF", "Prefix im RA, kein SLAAC", "ipv6 nd pre def no-au"),
   ("ipv6 dhcp relay destination <ipv6> [<int>]", "R", "IF", "DHCPv6-Relay", "ipv6 dhcp relay dest"),
+))
+
+#tbl("IKEv2 / FlexVPN Site-to-Site", (
+  c("crypto ikev2 proposal <prop>", "Eigenes Proposal"),
+  c("encryption aes-cbc-256 | integrity sha256 | group 14", "Proposal-Parameter"),
+  c("crypto ikev2 policy <pol> / proposal <prop>", "Policy mit Proposal"),
+  c("crypto ikev2 keyring <kr>", "Keyring"),
+  c("peer <name> / address <peer-ip> / pre-shared-key <key>", "Peer und Schlüssel"),
+  c("crypto ikev2 profile <prof>", "IKEv2-Profil"),
+  c("match identity remote address <peer-ip> 255.255.255.255", "Peer-Identität"),
+  c("identity local address <eigene-ip>", "Eigene Identität"),
+  c("authentication remote|local pre-share", "Authentifizierung per PSK"),
+  c("keyring local <kr>", "Keyring zuordnen"),
+  c("crypto ipsec profile <prof> / set ikev2-profile <prof>", "IPsec-Profil mit IKEv2"),
+  c("interface Tunnel <nr>", "Tunnel-Interface"),
+  c("tunnel source <int> / tunnel destination <peer-ip>", "Tunnel-Endpunkte"),
+  c("tunnel mode ipsec ipv4", "IPsec-VTI"),
+  c("tunnel protection ipsec profile <prof>", "Profil anwenden"),
+))
+
+#tbl("FlexVPN Hub & Spoke", (
+  c("crypto ikev2 keyring <kr>", "Hub: peer <gruppe>, address 0.0.0.0 0.0.0.0, PSK local/remote"),
+  c("aaa new-model", "AAA ein"),
+  c("aaa authorization network <liste> local", "Lokale Autorisierung"),
+  c("crypto ikev2 authorization policy <pol>", "Autorisierungs-Policy"),
+  c("route set interface | route set access-list <acl>", "Routen per IKEv2 verteilen"),
+  c("ip access-list standard <acl> / permit any|<ip> <wildcard>", "Zu verteilende Netze"),
+  c("crypto ikev2 profile <prof>", "Profil: match identity remote fqdn, identity local fqdn, PSK"),
+  c("aaa authorization group psk list <liste> <pol>", "Autorisierung im Profil"),
+  c("virtual-template 1", "Hub: Virtual-Template im Profil"),
+  c("interface Loopback0 / ip address <ip> <mask>", "Hub: Vorlage-Interface"),
+  c("interface Virtual-Template 1 type tunnel", "Hub: ip unnumbered, tunnel source, tunnel protection"),
+  c("interface Tunnel 0", "Spoke: ip address, tunnel source/destination <hub-ip>, protection"),
+))
+
+#tbl("IKEv2 Config Exchange", (
+  c("ip local pool <pool> <start-ip> <end-ip>", "Hub: Adresspool"),
+  c("crypto ikev2 authorization policy <pol>", "Hub: Policy"),
+  c("pool <pool>", "Adresse aus Pool vergeben"),
+  c("route set remote ipv4 <netz> <snm>", "Netz an Spoke senden"),
+  c("route accept any", "Spoke: Routen annehmen"),
+  c("ip address negotiated", "Spoke: Tunnel-IP vom Hub"),
+))
+
+#tbl("Zone-Based Firewall", (
+  c("class-map type inspect match-any|match-all <name>", "Class-Map (ODER / UND)"),
+  c("match access-group name <acl>", "ACL matchen"),
+  c("match protocol tcp|udp|icmp|http|https|ssh|dns", "Protokoll matchen"),
+  c("match class-map <name>", "Andere Class-Map matchen"),
+  c("policy-map type inspect <name>", "Policy-Map"),
+  c("class type inspect <name>", "Class zuordnen"),
+  c("inspect | pass | drop", "Aktion (inspect = stateful)"),
+  c("class class-default / drop log", "Rest verwerfen"),
+  c("zone security <name>", "Zone anlegen"),
+  c("zone-pair security <name> source <zone> destination <zone>", "Zone-Pair (je Richtung, Router = self)"),
+  c("service-policy type inspect <policy>", "Policy am Zone-Pair"),
+  c("zone-member security <zone>", "Interface in Zone (zuletzt)"),
 ))
 
 // =====================================================================
@@ -296,6 +411,13 @@
   ("ip inspect <name> in|out", "R", "IF", "Inspection am Interface", "ip ins <name> in"),
 ))
 
+#tbl("Dynamische ACL (Lock-and-Key)", (
+  c("username <name> password <pw>", "Benutzer anlegen"),
+  c("username <name> autocommand access-enable host timeout <min>", "Nach Login Zugriff freischalten"),
+  c("permit tcp any host <router-ip> eq telnet", "Telnet zum Router erlauben (ACL)"),
+  c("dynamic <name> timeout <min> permit ip any any", "Dynamischer Eintrag (ACL)"),
+))
+
 #tbl("GRE", (
   ("interface tunnel <nr>", "R", "CONF", "Tunnel-Interface", "int tu"),
   ("ip address <ip> <snm>", "R", "IF", "Tunnel-IP", "ip add"),
@@ -319,6 +441,17 @@
   ("set transform-set <name>", "R", "CM", "Transform-Set zuweisen", "set trans"),
   ("match address <acl>", "R", "CM", "Interessanter Traffic (ACL)", "match addr"),
   ("crypto map <name>", "R", "IF", "Crypto-Map ans Interface", "crypto map"),
+))
+
+// =====================================================================
+= MPLS
+
+#tbl("MPLS / LDP", (
+  c("ip cef", "CEF ein (alle Core-Links)"),
+  c("mpls label protocol ldp", "LDP als Protokoll"),
+  c("mpls ldp router-id Loopback0 force", "LDP-Router-ID"),
+  c("mpls ip", "MPLS am Interface"),
+  c("mpls ldp autoconfig", "Alternativ unter router ospf"),
 ))
 
 // =====================================================================
@@ -361,9 +494,42 @@
   ("boot system flash:/<datei>", "A", "CONF", "IOS-Image für Start", "boot sys"),
 ))
 
+#tbl("Syslog erweitert", (
+  c("logging on", "Logging ein"),
+  c("logging buffered [<größe>] [<lvl>]", "Log im RAM"),
+  c("logging host <ip> transport udp port <port>", "Syslog-Server mit Port"),
+  c("logging source-interface <int>", "Quell-Interface"),
+  c("logging origin-id string <name>|hostname", "Absender-Kennung"),
+  c("deny ip any host <ip> log", "ACL-Treffer loggen (ACL)"),
+  c("module(load=\"imudp\")\ninput(type=\"imudp\" port=\"514\")", "Linux rsyslog.conf: UDP 514 empfangen"),
+))
+
 #tbl2("Syslog-Level", ([Level], [Name]), (1fr, 4fr), (
   ([0], [Emergency]), ([1], [Alert]), ([2], [Critical]), ([3], [Error]),
   ([4], [Warning]), ([5], [Notice]), ([6], [Informational]), ([7], [Debug]),
+))
+
+#tbl("Show: EIGRP / RIP / BGP / MPLS / VPN / ZBF", (
+  sh("show ip eigrp neighbors|topology", "R", "EIGRP-Nachbarn / Topologie"),
+  sh("show ip rip database", "R", "RIP-Datenbank"),
+  sh("show ip bgp [summary|<netz>]", "R", "BGP-Tabelle / Nachbarn"),
+  sh("show ip bgp neighbors <ip> advertised-routes|routes|received-routes", "R", "Routen je Nachbar (received nur mit soft-reconfiguration)"),
+  sh("show ip bgp regexp <regex>|community", "R", "BGP nach AS-Path / Community"),
+  sh("show bgp ipv6 unicast [summary]", "R", "BGP-IPv6"),
+  sh("show route-map  |  show ip prefix-list", "R", "Route-Maps / Prefix-Lists"),
+  sh("show mpls ldp neighbor  |  show mpls forwarding-table", "R", "LDP-Nachbarn / Label-Tabelle"),
+  sh("show logging", "A", "Log-Puffer und Einstellungen"),
+  sh("show crypto isakmp sa|ipsec sa|session", "R", "IKEv1/IPsec-Status"),
+  sh("show crypto ikev2 sa [detailed]", "R", "IKEv2-SAs"),
+  sh("show zone security  |  show zone-pair security", "R", "ZBF-Zonen / Zone-Pairs"),
+  sh("show policy-map type inspect zone-pair sessions", "R", "Aktive ZBF-Sessions"),
+  sh("show track", "R", "Track-Objekte"),
+))
+
+#tbl("Debug", (
+  sh("debug ip dhcp server packet", "R", "DHCP-Server debuggen"),
+  sh("debug crypto ikev2", "R", "IKEv2 debuggen"),
+  sh("undebug all", "A", "Alle Debugs aus"),
 ))
 
 // =====================================================================
@@ -440,6 +606,25 @@
   ([802.11], [WLAN], [a/b/g/n/ac/ax, 2,4 und 5 GHz]),
   ([802.15], [WPAN], [Bluetooth u. Ä.]),
   ([802.16], [WiMAX], [Breitband über Funk]),
+))
+
+#tbl2("Protokolle in ACLs", ([Protokoll], [Port / Protokoll], [Multicast]), (1.2fr, 2fr, 2.4fr), (
+  ([OSPF], [ospf], [224.0.0.5 (alle Router), 224.0.0.6 (DR/BDR)]),
+  ([EIGRP], [eigrp], [224.0.0.10]),
+  ([RIP], [udp 520], [224.0.0.9]),
+  ([LDP], [udp/tcp 646], [224.0.0.2]),
+  ([HSRP], [udp 1985], [v1: 224.0.0.2, v2: 224.0.0.102]),
+  ([Syslog], [udp 514], [–]),
+  ([ISAKMP / NAT-T], [udp 500 / udp 4500], [–]),
+  ([IPsec ESP / AH], [esp / ahp], [–]),
+  ([IKEv2], [udp 500 / 4500], [–]),
+  ([GRE], [gre], [–]),
+  ([BGP], [tcp 179], [–]),
+  ([DHCP], [udp 67/68], [–]),
+  ([DNS], [tcp/udp 53], [–]),
+  ([SSH / Telnet], [tcp 22 / tcp 23], [–]),
+  ([HTTP / HTTPS], [tcp 80 / tcp 443], [–]),
+  ([traceroute], [udp 33434–33534], [–]),
 ))
 
 // =====================================================================
